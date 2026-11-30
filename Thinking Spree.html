@@ -1,0 +1,1572 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Thinking Spree</title>
+<meta name="description" content="Venture growth and systems consulting for incubators, founders and venture funds. Find the constraint, fix it, prove it worked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: multi-page company site (hash-routed). Sticky header, navy hero per page, then alternating white / mist bands. */
+:root{
+  --bg:#ffffff; --paper:#f3f5f8; --line:#dde2e8; --fg:#0b1a26; --muted:#56636f;
+  --blue:#2251ff; --blue-ink:#1a3fd6; --cyan:#00a9f4; --sky:#a8e0f8; --grey:#b9c2cb;
+  --hero:#051c2c; --on-hero:#ffffff; --on-hero-muted:#a9b8c6; --hero-line:rgba(255,255,255,.16);
+  --good:#0f7b4f; --good-bg:#e3f4ec;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap:1180px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#07131d; --paper:#0d1d2a; --line:#1e3243; --fg:#e7edf2; --muted:#94a4b2;
+  --blue:#5b7fff; --blue-ink:#7d9aff; --cyan:#2bb8f6; --sky:#7fcdef; --grey:#4a5a68;
+  --hero:#0a2234; --good:#5fd39f; --good-bg:#0f2f24; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#07131d; --paper:#0d1d2a; --line:#1e3243; --fg:#e7edf2; --muted:#94a4b2;
+  --blue:#5b7fff; --blue-ink:#7d9aff; --cyan:#2bb8f6; --sky:#7fcdef; --grey:#4a5a68;
+  --hero:#0a2234; --good:#5fd39f; --good-bg:#0f2f24; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h3{font-family:var(--sans);font-size:1.0625rem;font-weight:600;letter-spacing:0}
+p{margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.label{font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top>.wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--fg);text-decoration:none;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{white-space:nowrap;font-size:.9375rem;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.menu a:hover{color:var(--fg);background:var(--paper)}
+.menu a.on{color:var(--fg);font-weight:500}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:.9375rem;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.cta:hover{background:var(--blue-ink)}
+.cta.ghost{background:transparent;color:var(--on-hero);border:1px solid var(--hero-line)}
+.cta.ghost:hover{background:rgba(255,255,255,.08)}
+.cta.line{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.cta.line:hover{border-color:var(--fg)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;width:42px;height:38px;color:var(--fg);cursor:pointer;font-size:1.1rem}
+@media (max-width:1020px){
+  .menu,.top .cta{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(20px,env(safe-area-inset-left,0px)) 18px}
+  .menu.open a{padding:12px 4px;border-radius:0;border-bottom:1px solid var(--line)}
+}
+
+/* Views */
+.view{animation:viewIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{background:var(--hero);color:var(--on-hero);position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding-block:88px 80px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:500;letter-spacing:.02em;color:var(--sky)}
+.kicker::before{content:"";width:24px;height:2px;background:var(--cyan)}
+.hero h1{font-size:clamp(2.375rem,5.4vw,4rem);line-height:1.06;margin-top:22px;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero .lede{font-size:1.1875rem;line-height:1.55;color:var(--on-hero-muted);max-width:58ch;margin-top:22px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.rot{display:inline-block;color:var(--sky);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(-8px)}
+.hero.sub .wrap{padding-block:72px 64px}
+.hero.sub h1{font-size:clamp(2.125rem,4.4vw,3.25rem);max-width:20ch}
+.price-pill{display:inline-flex;flex-wrap:wrap;gap:6px 18px;margin-top:32px;padding:14px 20px;border:1px solid var(--hero-line);border-radius:12px;background:rgba(255,255,255,.05)}
+.price-pill span{font-size:.9375rem;color:var(--on-hero-muted)}
+.price-pill b{color:var(--on-hero);font-weight:600}
+
+.proof{background:var(--hero);color:var(--on-hero);border-top:1px solid var(--hero-line)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:0}
+.proof div.p{padding:26px 24px 28px 0}
+.proof div.p+div.p{padding-left:24px;border-left:1px solid var(--hero-line)}
+.proof .v{font-family:var(--serif);font-size:clamp(1.875rem,3vw,2.5rem);line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+.proof .k{font-size:.9375rem;color:var(--on-hero-muted);margin-top:8px}
+@media (max-width:820px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div.p:nth-child(3){padding-left:0;border-left:0}.proof div.p:nth-child(n+3){border-top:1px solid var(--hero-line)}}
+
+/* Bands */
+.band{padding-block:96px}
+.band.alt{background:var(--paper)}
+.band.tight{padding-block:72px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.head>div{min-width:0;max-width:720px}
+.head h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.18;margin-top:12px}
+.head p{color:var(--muted);margin-top:14px;max-width:64ch}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.g2,.g4{grid-template-columns:minmax(0,1fr)}}
+.mt{margin-top:48px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px;min-width:0}
+.band.alt .card{background:var(--bg)}
+.card p{color:var(--muted);font-size:.9375rem}
+.card h3+p{margin-top:8px}
+
+/* Audience cards */
+.aud{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+.aud:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(5,28,44,.35)}
+.aud .who{font-size:.8125rem;font-weight:600;color:var(--blue);letter-spacing:.04em;text-transform:uppercase}
+.aud h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.2}
+.aud ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.9375rem;color:var(--muted)}
+.aud li{padding-left:22px;position:relative}
+.aud li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--blue)}
+.aud .go{margin-top:auto;padding-top:10px;font-weight:600;font-size:.9375rem;color:var(--fg);display:flex;align-items:center;gap:8px}
+.aud .go i{font-style:normal;transition:transform .25s}
+.aud:hover .go i{transform:translateX(4px)}
+.aud .from{font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.aud .from b{color:var(--fg)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--fg);counter-reset:s}
+.steps>div{padding:24px 24px 0 0;min-width:0}
+.steps>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.steps .n{font-family:var(--serif);font-size:2rem;color:var(--blue);line-height:1}
+.steps h3{margin-top:14px}
+.steps p{color:var(--muted);font-size:.9375rem;margin-top:6px}
+.steps .t{display:inline-block;margin-top:12px;font-size:.8125rem;font-weight:600;color:var(--fg);background:var(--paper);padding:3px 10px;border-radius:999px}
+.band.alt .steps .t{background:var(--bg)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>div:nth-child(3){padding-left:0;border-left:0}.steps>div:nth-child(n+3){margin-top:28px}}
+@media (max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.steps>div+div{padding-left:0;border-left:0;margin-top:28px}}
+
+/* Timeline (detailed process) */
+.tl{display:grid;gap:0;border-top:2px solid var(--fg)}
+.tl>div{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,220px);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl .when{font-size:.875rem;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.tl h3{margin-bottom:4px}
+.tl p{color:var(--muted);font-size:.9375rem}
+.tl .by{font-size:.875rem;color:var(--muted)}
+@media (max-width:760px){.tl>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* Beliefs */
+.beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.beliefs h3{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+.beliefs p{color:var(--muted);margin-top:10px}
+.beliefs div{border-top:3px solid var(--blue);padding-top:20px;min-width:0}
+@media (max-width:820px){.beliefs{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:40px}}
+.split h2{font-size:clamp(1.75rem,3vw,2.375rem);line-height:1.2;margin-top:12px}
+.split p.body{color:var(--muted);margin-top:16px}
+.ticks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:.9875rem}
+.ticks li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--good-bg);color:var(--good);display:grid;place-items:center;font-size:.75rem;font-weight:700;margin-top:2px}
+
+/* Dashboard mock */
+.dash{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -36px rgba(5,28,44,.45);overflow:hidden}
+.dash .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.dash .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.dash .bar span{margin-left:8px}
+.dash .body{padding:20px;display:grid;gap:18px}
+.dash .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dash .tile{background:var(--paper);border-radius:10px;padding:12px 14px;min-width:0}
+.dash .tile b{display:block;font-family:var(--serif);font-size:1.375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.dash .tile small{font-size:.75rem;color:var(--muted)}
+.dash .chart{height:120px;display:flex;align-items:flex-end;gap:6px;padding-top:8px;border-bottom:1px solid var(--line)}
+.dash .chart i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;opacity:.9;transform-origin:bottom;animation:gy 1.2s cubic-bezier(.2,.7,.2,1) both}
+.dash .chart i:nth-child(-n+4){background:var(--grey)}
+.dash .rows{display:grid;gap:8px;font-size:.8125rem}
+.dash .rows div{display:grid;grid-template-columns:minmax(0,1fr) 90px 60px;gap:10px;align-items:center}
+.dash .rows em{font-style:normal;height:6px;border-radius:99px;background:var(--paper);overflow:hidden;display:block}
+.dash .rows em s{display:block;height:100%;background:var(--cyan);text-decoration:none}
+.dash .rows b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.dash .note{font-size:.75rem;color:var(--muted)}
+@keyframes gy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Pricing */
+.price{display:flex;flex-direction:column;gap:14px}
+.price .amt{font-family:var(--serif);font-size:2.25rem;line-height:1.1;font-weight:500}
+.price .amt small{font-family:var(--sans);font-size:.9375rem;color:var(--muted);font-weight:400}
+.price ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:.9375rem;color:var(--muted)}
+.price li{padding-left:22px;position:relative}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700;font-size:.8125rem;top:1px}
+.price.feat{border:2px solid var(--blue)}
+.tag{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+
+/* FAQ */
+.faq{border-top:2px solid var(--fg)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:1.5rem;font-weight:400;color:var(--blue);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 40px 22px 0;max-width:72ch}
+
+/* Frontier */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.duo>div{padding:28px;min-width:0}
+.duo>div+div{border-left:1px solid var(--line);background:var(--hero);color:var(--on-hero)}
+.duo>div+div p,.duo>div+div li{color:var(--on-hero-muted)}
+.duo>div+div .label{color:var(--sky)}
+.duo ul{margin:14px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.9375rem;color:var(--muted)}
+@media (max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div+div{border-left:0}}
+
+/* Commitments */
+.commit .v{font-family:var(--serif);font-size:2.125rem;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}
+.commit p{margin-top:8px}
+
+/* Ring (constraint graph) */
+.graph{width:100%;max-width:460px;margin:0 auto;display:block}
+.graph .ln{stroke:var(--line);stroke-width:1}
+.graph .ln.on{stroke:var(--blue);stroke-width:1.6}
+.graph .nd{fill:var(--bg);stroke:var(--grey);stroke-width:1.5}
+.graph .nd.on{fill:var(--blue);stroke:var(--blue)}
+.graph .core{fill:var(--hero)}
+.graph text{fill:var(--fg);font:600 12px var(--sans)}
+.graph .ct{fill:#fff;font:600 13px var(--sans)}
+
+/* Roles */
+.roles{border-top:2px solid var(--fg)}
+.role{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.role h3{font-size:1.0625rem}
+.role .meta{font-size:.875rem;color:var(--muted);margin-top:2px}
+.role p{color:var(--muted);font-size:.9375rem}
+@media (max-width:760px){.role{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+/* Contact form */
+.form{display:grid;gap:18px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:.875rem;font-weight:600}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.field textarea{min-height:130px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{position:relative}
+.chips input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.chips label{font-weight:500;font-size:.9375rem;padding:9px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:all .2s}
+.chips input:checked+label{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
+.notice{padding:14px 16px;border-radius:10px;background:var(--good-bg);color:var(--good);font-size:.9375rem}
+
+/* CTA band */
+.ctaband{background:var(--hero);color:var(--on-hero)}
+.ctaband .wrap{padding-block:72px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.ctaband h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.2;max-width:22ch}
+.ctaband p{color:var(--on-hero-muted);margin-top:10px;max-width:52ch}
+.ctaband .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding-block:56px 40px;font-size:.9375rem}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid h4{margin:0 0 12px;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.fgrid a{display:block;color:var(--fg);text-decoration:none;padding:4px 0}
+.fgrid a:hover{color:var(--blue)}
+.fgrid p{color:var(--muted);margin-top:12px;max-width:36ch}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+@media (max-width:820px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* Growth OS console */
+.oshead{background:var(--hero);color:var(--on-hero)}
+.oshead .wrap{padding-block:40px 0}
+.osbar{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
+.oshead h1{font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.15;margin-top:12px}
+.mode{font-size:.8125rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--hero-line);color:var(--on-hero-muted);white-space:nowrap}
+.mode.live{color:#06301f;background:#3ddc97;border-color:#3ddc97}
+.mode.demo{color:#3a2500;background:#f4c470;border-color:#f4c470}
+.ostabs{display:flex;gap:4px;margin-top:28px;overflow-x:auto;scrollbar-width:none}
+.ostabs::-webkit-scrollbar{display:none}
+.ostabs button{appearance:none;border:0;background:transparent;color:var(--on-hero-muted);font:inherit;font-size:.9375rem;font-weight:500;padding:12px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+.ostabs button:hover{color:var(--on-hero)}
+.ostabs button[aria-selected="true"]{background:var(--paper);color:var(--fg);font-weight:600}
+.osbody{padding-block:28px 72px;background:var(--paper)}
+[data-view="console"]{background:var(--paper)}
+.osnote{padding:12px 16px;border-radius:10px;background:color-mix(in srgb,#f4c470 22%,var(--bg));border:1px solid color-mix(in srgb,#f4c470 60%,transparent);font-size:.9375rem;margin-bottom:20px}
+.ospanel{display:grid;gap:20px}
+.oscard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.oshd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.oshd h2{font-family:var(--sans);font-size:1.0625rem;font-weight:600;letter-spacing:0}
+.small{font-size:.875rem}
+.os2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.os2.plan{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:960px){.os2,.os2.plan{grid-template-columns:minmax(0,1fr)}}
+.ostiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.ostiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;position:relative;overflow:hidden}
+.tile .tlb{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile .tv{font-family:var(--serif);font-size:1.875rem;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .ts{font-size:.8125rem;color:var(--muted);margin-top:4px}
+.tile.bad{border-color:color-mix(in srgb,var(--bad,#b42318) 50%,var(--line))}
+.tile.bad::before,.tile.ok::before,.tile.warn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.tile.bad::before{background:#d93a2b}.tile.ok::before{background:#1f9d63}.tile.warn::before{background:#e0a23a}
+.meterbar{height:6px;border-radius:99px;background:var(--paper);overflow:hidden;margin-top:10px}
+.meterbar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.actions{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:a}
+.actions li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;counter-increment:a}
+.actions li::before{content:counter(a);width:24px;height:24px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.actions li b{display:block;font-weight:600;font-size:.9375rem}
+.actions li span{font-size:.875rem;color:var(--muted)}
+.actions li .go{font-size:.8125rem;font-weight:600;color:var(--blue);background:none;border:0;cursor:pointer;padding:2px 0;font-family:inherit;white-space:nowrap}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--paper);color:var(--muted)}
+.pill.red{background:#fbe7e5;color:#b42318}.pill.amb{background:#fbefdc;color:#8a5200}.pill.grn{background:#e3f4ec;color:#0f7b4f}.pill.blu{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill.red{background:#3a1714;color:#ff8a80}:root:not([data-theme="light"]) .pill.amb{background:#33240c;color:#f0b35c}:root:not([data-theme="light"]) .pill.grn{background:#0f2f24;color:#5fd39f}}
+:root[data-theme="dark"] .pill.red{background:#3a1714;color:#ff8a80}:root[data-theme="dark"] .pill.amb{background:#33240c;color:#f0b35c}:root[data-theme="dark"] .pill.grn{background:#0f2f24;color:#5fd39f}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ostable{width:100%;border-collapse:collapse;font-size:.875rem;min-width:820px}
+.ostable th{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--fg);white-space:nowrap}
+.ostable td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.ostable td.r,.ostable th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ostable tr.sel td{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.ostable .nm{font-weight:600}
+.ostable .sub{display:block;font-size:.8125rem;color:var(--muted);font-weight:400}
+.ostable select{font:inherit;font-size:.8125rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.lnk{background:none;border:0;padding:0;font:inherit;font-size:.8125rem;font-weight:600;color:var(--blue);cursor:pointer;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+.score{display:flex;align-items:center;gap:8px}
+.score i{display:block;width:70px;height:6px;border-radius:99px;background:var(--paper);overflow:hidden}
+.score i s{display:block;height:100%;background:var(--blue);text-decoration:none}
+.score b{font-variant-numeric:tabular-nums;font-weight:600;min-width:2ch}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.cta.line{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.cta.sm{padding:7px 12px;font-size:.8125rem}
+#osMode+*{}
+select#pipeFilter{font:inherit;font-size:.875rem;padding:9px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.addlead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px;margin-bottom:16px;border:1px dashed var(--line);border-radius:12px}
+@media (max-width:860px){.addlead{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.addlead{grid-template-columns:minmax(0,1fr)}}
+.aiout{margin-top:14px;padding:16px 18px;border-radius:12px;background:var(--paper);font-size:.9375rem;white-space:pre-wrap;line-height:1.55}
+.detailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.detailgrid{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px;font-size:.9375rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.fc{display:grid;gap:14px}
+.fcrow{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:center;font-size:.875rem}
+.fcrow .bar{position:relative;height:16px;border-radius:4px;background:var(--paper);overflow:hidden}
+.fcrow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:4px}
+.fcrow .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg)}
+.fcrow .v{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.fcrow{grid-template-columns:minmax(0,1fr) 120px}.fcrow .bar{grid-column:1/-1;grid-row:2}}
+.gatecards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.gatecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gatecards{grid-template-columns:minmax(0,1fr)}}
+.gate{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.gate h3{font-size:1rem}
+.gate .crit{display:grid;gap:9px}
+.gate .c{font-size:.8125rem}
+.gate .c div{display:flex;justify-content:space-between;gap:8px}
+.gate .c .mb{height:5px;border-radius:99px;background:var(--paper);margin-top:4px;overflow:hidden}
+.gate .c .mb i{display:block;height:100%}
+.gate .verdict{margin-top:auto;padding:10px 12px;border-radius:10px;font-size:.8125rem;line-height:1.45}
+.gate .verdict b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.v-go{background:#e3f4ec;color:#0b5c3a}.v-track{background:color-mix(in srgb,var(--blue) 10%,var(--bg));color:var(--fg)}.v-risk{background:#fbefdc;color:#6b4100}.v-stop{background:#fbe7e5;color:#8f1c13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v-go{background:#0f2f24;color:#8fe3bd}:root:not([data-theme="light"]) .v-risk{background:#33240c;color:#f3c983}:root:not([data-theme="light"]) .v-stop{background:#3a1714;color:#ffaaa2}}
+:root[data-theme="dark"] .v-go{background:#0f2f24;color:#8fe3bd}:root[data-theme="dark"] .v-risk{background:#33240c;color:#f3c983}:root[data-theme="dark"] .v-stop{background:#3a1714;color:#ffaaa2}
+.riskrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.riskrow span{display:block;font-size:.8125rem;color:var(--muted)}
+.kpiform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpiform .field label{font-size:.8125rem}
+.kpiform .field input,.kpiform .field select{padding:9px 11px;font-size:.9375rem}
+@media (max-width:520px){.kpiform{grid-template-columns:minmax(0,1fr)}}
+.planin{display:grid;gap:14px}
+.pin{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:6px 12px;align-items:center}
+.pin label{font-size:.875rem;font-weight:500}
+.pin label small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
+.pin input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--blue)}
+.pin output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:.9375rem}
+.pin.changed output{color:var(--blue)}
+.lines{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:130px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:.875rem}
+.lrow .bar{height:14px;border-radius:4px;background:var(--paper);overflow:hidden}
+.lrow .bar i{display:block;height:100%;border-radius:4px;transition:width .35s}
+.lrow .v{text-align:right;font-variant-numeric:tabular-nums}
+.torn{display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:12px;align-items:center;font-size:.8125rem}
+.trow .tb{position:relative;height:16px}
+.trow .tb i{position:absolute;top:0;bottom:0;border-radius:3px}
+.trow .tb u{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--fg)}
+.trow .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.lrow,.trow{grid-template-columns:110px minmax(0,1fr) 84px}}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.9375rem;text-align:center}
+
+/* Reveal on scroll: content is visible by default; .in replays a soft rise */
+.rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view,.rv.in,.dash .chart i{animation:none}.rot{transition:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Thinking Spree home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="2" opacity=".25"/><path d="M13 1a12 12 0 0 1 12 12" fill="none" stroke="#2251ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="13" r="4.2" fill="#00a9f4"/></svg>
+      Thinking Spree
+    </a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#programmes">For programmes</a>
+      <a href="#founders">For founders</a>
+      <a href="#funds">For funds</a>
+      <a href="#gcc">Gulf expansion</a>
+      <a href="#approach">Our approach</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="cta" href="#contact">Talk to us</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<div class="view" data-view="home">
+  <section class="hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">Venture growth &amp; systems consulting</span>
+      <h1>Find the constraint. Fix it. <em>Prove it worked.</em></h1>
+      <p class="lede">We help <span class="rot" id="rot">incubators</span> find the one thing holding growth back, fix it with the founder's own team, and track the result for twelve months.</p>
+      <div class="actions">
+        <a class="cta" href="#programmes">I run a programme</a>
+        <a class="cta ghost" href="#founders">I'm a founder</a>
+        <a class="cta ghost" href="#funds">I'm at a fund</a>
+      </div>
+    </div>
+  </section>
+  <section class="proof">
+    <div class="wrap">
+      <div class="p"><div class="v"><span data-count="1500">1,500</span>+</div><div class="k">ventures supported</div></div>
+      <div class="p"><div class="v"><span data-count="100">100</span>+</div><div class="k">accelerator programmes</div></div>
+      <div class="p"><div class="v"><span data-count="40">40</span>+</div><div class="k">programme partners</div></div>
+      <div class="p"><div class="v">72 h</div><div class="k">to a first diagnostic</div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">Who we work with</span><h2>One method, built for the three people accountable for a venture's growth.</h2></div></div>
+      <div class="grid g3 mt">
+        <a class="card aud rv" href="#programmes"><span class="who">Incubators &amp; programmes</span><h3>Cohort OS</h3><ul><li>12-week track for your top-quartile ventures</li><li>12-month outcome dashboard your funders can audit</li><li>Built for SISFS, AIM, MeitY and state missions</li></ul><div class="from">From <b>₹1.0 L</b> per venture</div><span class="go">Explore Cohort OS <i>→</i></span></a>
+        <a class="card aud rv" href="#founders"><span class="who">Funded founders</span><h3>Growth Sprints</h3><ul><li>10 weeks on your single binding constraint</li><li>Fixed fee, agreed before we start</li><li>Optional monthly retainer once the sprint ends</li></ul><div class="from"><b>₹7.5–8.0 L</b> fixed fee</div><span class="go">Explore Growth Sprints <i>→</i></span></a>
+        <a class="card aud rv" href="#funds"><span class="who">Emerging VC funds</span><h3>Portfolio Pulse</h3><ul><li>An outsourced platform team for your portfolio</li><li>Two diagnostic waves a year</li><li>An LP-ready portfolio report</li></ul><div class="from">From <b>₹9 L</b> per fund-year</div><span class="go">Explore Portfolio Pulse <i>→</i></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">How an engagement runs</span><h2>Diagnose fast, decide carefully, deliver in sprints, then keep measuring.</h2></div><a class="cta line" href="#approach">Our approach</a></div>
+      <div class="steps mt rv">
+        <div><div class="n">1</div><h3>Diagnose</h3><p>A structured intake and an AI-assisted pre-diagnostic, checked by a consultant.</p><span class="t">72 hours</span></div>
+        <div><div class="n">2</div><h3>Call the constraint</h3><p>A senior lead names the one constraint that matters most right now, and why.</p><span class="t">Day 0</span></div>
+        <div><div class="n">3</div><h3>Run T-Sprints</h3><p>Three focused sprints that build the fix with the founder's own team.</p><span class="t">Weeks 1–10</span></div>
+        <div><div class="n">4</div><h3>Track outcomes</h3><p>A monthly pulse on the KPIs we agreed, so the result is visible, not assumed.</p><span class="t">12 months</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="label">Outcome evidence</span>
+        <h2>Advice is everywhere now. Evidence that it worked is not.</h2>
+        <p class="body">Free AI tools can draft a go-to-market plan in minutes. What programmes, funders and investors can't get easily is proof that a venture actually grew, and why. Every engagement we run ends with that proof.</p>
+        <ul class="ticks">
+          <li>Outcome KPIs agreed at intake, tracked monthly for a year</li>
+          <li>Cohort reports structured for funder and external reviews</li>
+          <li>Founder consent captured at intake, in line with India's DPDP rules</li>
+        </ul>
+      </div>
+      <div class="dash rv" aria-label="Example outcome dashboard with sample figures">
+        <div class="bar"><i></i><i></i><i></i><span>Outcome dashboard · sample cohort</span></div>
+        <div class="body">
+          <div class="tiles">
+            <div class="tile"><b>15</b><small>ventures tracked</small></div>
+            <div class="tile"><b>9 / 15</b><small>on track vs plan</small></div>
+            <div class="tile"><b>Month 7</b><small>of 12</small></div>
+          </div>
+          <div class="chart" aria-hidden="true"><i style="height:34%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:52%"></i><i style="height:57%"></i><i style="height:63%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:80%"></i><i style="height:88%"></i></div>
+          <div class="rows">
+            <div><span>Pipeline conversion</span><em><s style="width:72%"></s></em><b>72%</b></div>
+            <div><span>Pricing implemented</span><em><s style="width:60%"></s></em><b>60%</b></div>
+            <div><span>Sales system live</span><em><s style="width:47%"></s></em><b>47%</b></div>
+          </div>
+          <span class="note">Sample data for illustration.</span>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">What we believe</span><h2>Three principles behind every engagement.</h2></div></div>
+      <div class="beliefs mt rv">
+        <div><h3>Clarity over complexity</h3><p>Cut through the noise to what actually moves the business. One binding constraint at a time.</p></div>
+        <div><h3>Skin in the game</h3><p>Build alongside founders and own outcomes with their team. We measure our work by what happens next.</p></div>
+        <div><h3>Systems over silver bullets</h3><p>Repeatable, scalable systems over one-off growth hacks, so the improvement outlasts the engagement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <a class="card aud rv" href="#gcc" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center">
+        <div><span class="who">New · Gulf expansion</span><h3 style="margin-top:8px">Taking your venture to the UAE? Start with a GCC Market-Entry Sprint, delivered from India.</h3></div>
+        <span class="go" style="margin:0;padding:0">Learn more <i>→</i></span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PROGRAMMES ============ -->
+<div class="view" data-view="programmes" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">For incubators &amp; programmes · Cohort OS</span>
+      <h1>Outcomes your funders can audit, from the cohort you already run.</h1>
+      <p class="lede">You're judged on what your ventures achieve, with a team that's spread thin. Cohort OS adds a 12-week track for your strongest ventures and a dashboard that tracks their results for a year.</p>
+      <div class="price-pill"><span><b>₹1.0–1.12 L</b> per venture</span><span><b>₹2.4 L</b> per cohort-year for the dashboard</span></div>
+      <div class="actions"><a class="cta" href="#contact" data-topic="Programme">Plan your next cohort</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">What's included</span><h2>Seven steps per venture, with a named owner and a deadline for each.</h2></div></div>
+      <div class="tl mt rv">
+        <div><span class="when">Day −14</span><div><h3>Intake and consent</h3><p>Founders complete a short web form and give consent for outcome tracking.</p></div><span class="by">Associate</span></div>
+        <div><span class="when">72 hours</span><div><h3>AI-assisted pre-diagnostic</h3><p>Market, competitor and funnel research assembled into a diagnostic pack, then checked by a consultant.</p></div><span class="by">Consultant + research agents</span></div>
+        <div><span class="when">Day 0</span><div><h3>Binding-constraint call</h3><p>A senior lead names the constraint that matters most and agrees the KPIs with the founder.</p></div><span class="by">Engagement lead</span></div>
+        <div><span class="when">Weeks 1–10</span><div><h3>Three T-Sprints</h3><p>Focused working sprints on positioning, pricing, go-to-market or sales systems, depending on the constraint.</p></div><span class="by">Consultant, with lead review</span></div>
+        <div><span class="when">5 days</span><div><h3>Playbook and KPIs</h3><p>A written playbook the founder's team can run without us, with targets for the year.</p></div><span class="by">Consultant</span></div>
+        <div><span class="when">12 months</span><div><h3>Monthly outcome pulse</h3><p>A short monthly check-in that feeds your cohort dashboard.</p></div><span class="by">Associate</span></div>
+        <div><span class="when">On trigger</span><div><h3>Graduation flag</h3><p>When a venture raises or graduates, we flag it to you and offer next-stage support.</p></div><span class="by">Partnerships team</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">Pricing</span><h2>Priced per venture and per cohort, never per session.</h2></div></div>
+      <div class="grid g2 mt">
+        <div class="card price feat rv"><span class="tag">Most programmes start here</span><h3>Top-quartile track</h3><div class="amt">₹1.0–1.12 L <small>per venture</small></div><ul><li>12 weeks for the ventures most likely to grow</li><li>Diagnostic pack within 72 hours</li><li>Three T-Sprints and a written playbook</li><li>Lead sign-off on every deliverable</li></ul></div>
+        <div class="card price rv"><span class="tag">Add-on</span><h3>Outcome dashboard</h3><div class="amt">₹2.4 L <small>per cohort-year</small></div><ul><li>Monthly outcome pulse for 12 months</li><li>Cohort report structured for funder reviews</li><li>Consented, anonymised data handling</li><li>Graduation and funding flags</li></ul></div>
+      </div>
+      <p class="muted rv" style="margin-top:20px;font-size:.9375rem">Working with us for the first time? We can run the dashboard free on your next cohort in exchange for founder consent and a case study.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">Questions programme heads ask</span><h2>Before you sign</h2></div></div>
+      <div class="faq mt rv" style="margin-top:24px">
+        <details><summary>We already offer a free AI advisor to our ventures. Why add this?</summary><p>Cohort OS works alongside free tools. They give generic advice to every venture; we work hands-on with your top quartile and give you evidence of what changed, which is what funders and reviews ask for.</p></details>
+        <details><summary>How long does it take to get started?</summary><p>Most programme directors sign within 2–4 months of a first conversation. State bodies usually take 6–9 months. We schedule intake 14 days before your cohort starts.</p></details>
+        <details><summary>How is founder data handled?</summary><p>Founders give consent at intake. Data is anonymised in our case library, and we follow India's Digital Personal Data Protection rules, with a named data protection officer.</p></details>
+        <details><summary>What are the payment terms?</summary><p>We invoice 40% in advance and the balance across the cohort. We can align with your grant disbursement schedule.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FOUNDERS ============ -->
+<div class="view" data-view="founders" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">For funded founders · Growth Sprints</span>
+      <h1>Ten weeks on the one thing slowing your growth.</h1>
+      <p class="lede">You've just raised, or just graduated, and capital has to work harder than it used to. A Growth Sprint finds your binding constraint and fixes it with your team, for a fixed fee agreed upfront.</p>
+      <div class="price-pill"><span><b>₹7.5–8.0 L</b> fixed fee, 50% upfront</span><span>Optional retainer <b>₹1.5–1.7 L</b> a month</span></div>
+      <div class="actions"><a class="cta" href="#contact" data-topic="Founder">Book a 30-minute call</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">The sprint, week by week</span><h2>You know the scope, the timeline and the price before we start.</h2></div></div>
+      <div class="steps mt rv">
+        <div><div class="n">Wk 0</div><h3>Diagnostic</h3><p>We review your funnel, pricing, customers and team, and deliver a diagnostic pack in 72 hours.</p></div>
+        <div><div class="n">Wk 1</div><h3>Constraint call</h3><p>A senior lead names the binding constraint with you and agrees what success looks like.</p></div>
+        <div><div class="n">Wk 1–10</div><h3>Three T-Sprints</h3><p>Hands-on work with your team: positioning, pricing, go-to-market or the sales system.</p></div>
+        <div><div class="n">Wk 10</div><h3>Playbook</h3><p>A system your team runs without us, plus KPIs we keep tracking on retainer if you want.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="label">Alumni</span>
+        <h2>Went through a programme with us? We already know your business.</h2>
+        <p class="body">Your diagnostic history carries over, so your sprint starts from where your programme ended, not from scratch.</p>
+        <ul class="ticks">
+          <li>Sprints are usually agreed within 2–4 weeks of a first call</li>
+          <li>If your investor uses Portfolio Pulse, ask about co-paying your first sprint</li>
+          <li>Prefer to start smaller? A two-phase option splits the sprint and the fee</li>
+        </ul>
+      </div>
+      <div class="grid" style="gap:16px">
+        <div class="card price feat rv"><span class="tag">Growth Sprint</span><div class="amt">₹7.5–8.0 L <small>fixed fee</small></div><ul><li>10 weeks, one binding constraint</li><li>50% upfront, 50% on completion</li><li>Lead sign-off on every deliverable</li></ul></div>
+        <div class="card price rv"><span class="tag">Retainer</span><div class="amt">₹1.5–1.7 L <small>per month</small></div><ul><li>Monthly KPI review and course-correction</li><li>Senior time when the next constraint appears</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="faq rv">
+        <details><summary>Who is a Growth Sprint for?</summary><p>Founder-CEOs of funded or revenue-stage ventures who need go-to-market to work quickly. Most clients start right after a round or after graduating from a programme.</p></details>
+        <details><summary>What if the constraint turns out to be something else?</summary><p>The constraint call in week 1 is where we decide. If the evidence points somewhere unexpected, we refocus the sprints before the bulk of the work begins.</p></details>
+        <details><summary>Who actually does the work?</summary><p>Each sprint has an engagement lead and a consultant. Research agents handle desk research and first drafts; people own the diagnosis, the trade-offs and the sign-off.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FUNDS ============ -->
+<div class="view" data-view="funds" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">For emerging VC funds · Portfolio Pulse</span>
+      <h1>A platform team for your portfolio, without hiring one.</h1>
+      <p class="lede">Your LPs ask what value you add beyond capital, and portfolio risk is hard to see between board meetings. Portfolio Pulse gives you both answers twice a year.</p>
+      <div class="price-pill"><span><b>₹9–9.5 L</b> per fund-year, billed in advance</span><span>Pilot at <b>50%</b></span></div>
+      <div class="actions"><a class="cta" href="#contact" data-topic="Fund">Discuss a pilot</a></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">What you get</span><h2>Built for funds under ₹250 cr that don't have a platform team yet.</h2></div></div>
+      <div class="grid g3 mt">
+        <div class="card rv"><h3>Two diagnostic waves a year</h3><p>Every portfolio company gets a structured growth diagnostic, so you see constraints before they show up in the numbers.</p></div>
+        <div class="card rv"><h3>An LP-ready portfolio report</h3><p>A clear account of where each company stands, what's being done about it and what changed since the last wave.</p></div>
+        <div class="card rv"><h3>A route to hands-on help</h3><p>Founders who need more can move into a Growth Sprint, with the option for the fund to co-pay half of the first one.</p></div>
+      </div>
+      <div class="faq mt rv">
+        <details><summary>How does the pilot work?</summary><p>We run the first diagnostic wave at 50% of the fund-year fee. Partners usually decide within 1–2 months whether to continue.</p></details>
+        <details><summary>Do founders have to opt in?</summary><p>Yes. Every founder gives consent at intake, and the portfolio report only shares what founders have agreed to share.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ GCC ============ -->
+<div class="view" data-view="gcc" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">Gulf expansion · GCC Market-Entry Sprint</span>
+      <h1>Expanding to the UAE? Test the market before you commit to it.</h1>
+      <p class="lede">More Indian companies are setting up in Dubai every year. A GCC Market-Entry Sprint tells you whether, where and how to enter, delivered from India and only 1.5 hours ahead of IST.</p>
+      <div class="price-pill"><span><b>₹8.5 L</b> fixed fee</span><span>Billed in INR, USD or AED</span></div>
+      <div class="actions"><a class="cta" href="#contact" data-topic="Gulf expansion">Talk about the Gulf</a></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="grid g3">
+        <div class="card commit rv"><div class="v">18,486</div><p>Indian companies joined Dubai Chamber in 2025, up 11% on the year before.</p></div>
+        <div class="card commit rv"><div class="v">1.5 h</div><p>time difference with India, so we can work in your hours from India.</p></div>
+        <div class="card commit rv"><div class="v">English</div><p>for founders and free-zone hubs. Arabic support for government work through partners.</p></div>
+      </div>
+      <div class="split mt">
+        <div class="rv">
+          <span class="label">What the sprint covers</span>
+          <ul class="ticks">
+            <li>Demand and customer fit for your offer in the UAE</li>
+            <li>Pricing and willingness to pay against local alternatives</li>
+            <li>Entry route: remote, through a free-zone hub, or with a local partner</li>
+            <li>Initial view of licensing, tax and data-handling requirements</li>
+            <li>A go / no-go recommendation with the conditions for each</li>
+          </ul>
+        </div>
+        <div class="card rv"><span class="label">Run a programme in the UAE?</span><h3 style="margin-top:10px;font-family:var(--serif);font-size:1.375rem">We're opening hub cohort partnerships.</h3><p style="margin-top:8px">Cohort OS can run for free-zone hubs and accelerators, with outcome tracking in English. Get in touch to discuss a cohort.</p><a class="cta line" style="margin-top:18px" href="#contact" data-topic="Gulf expansion">Contact us</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ APPROACH ============ -->
+<div class="view" data-view="approach" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">Our approach</span>
+      <h1>AI does the research. People make the call.</h1>
+      <p class="lede">We use AI where it is measurably better and keep senior judgement where it isn't. Each engagement also makes the next one sharper.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="duo rv">
+        <div><span class="label">Research agents handle</span><ul><li>Desk research and competitor scans</li><li>First drafts of diagnostic packs</li><li>Monthly pulse surveys</li><li>Dashboards and reports</li></ul></div>
+        <div><span class="label">Our people own</span><ul><li>Naming the binding constraint</li><li>The trade-offs and the recommendation</li><li>Coaching the founder's team</li><li>Sign-off on every deliverable</li></ul></div>
+      </div>
+      <p class="muted rv" style="margin-top:16px;font-size:.9375rem">The line follows field research on consultants using AI: faster and better on research and drafting, but less often right on judgement calls.</p>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="label">The Constraint Graph</span>
+        <h2>Every engagement makes the next diagnosis sharper.</h2>
+        <p class="body" style="margin-bottom:0">We record what we diagnosed, what we did and what happened a year later, with founder consent and anonymised. Patterns across 1,500+ ventures let us reach the right constraint faster and back it with evidence.</p>
+        <ul class="ticks"><li>Consent captured at intake</li><li>Anonymised before anything enters the library</li><li>Overseen by a data protection officer, in line with India's DPDP rules</li></ul>
+      </div>
+      <svg class="graph rv" id="graph" viewBox="0 0 460 400" role="img" aria-label="Network of past cases connected to a central constraint library"></svg>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">Our commitments</span><h2>Standards we hold ourselves to on every engagement.</h2></div></div>
+      <div class="grid g4 mt">
+        <div class="card commit rv"><div class="v">72 h</div><p>Diagnostic pack delivered within 72 hours of intake, at least 90% of the time.</p></div>
+        <div class="card commit rv"><div class="v">2 keys</div><p>A senior lead signs off every deliverable before it reaches you.</p></div>
+        <div class="card commit rv"><div class="v">&lt;10%</div><p>Of deliverables needing rework. We track it weekly.</p></div>
+        <div class="card commit rv"><div class="v">NPS 60+</div><p>Our bar on every cohort and sprint, reviewed monthly.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="view" data-view="about" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">About Thinking Spree</span>
+      <h1>We help businesses find their most important growth constraint, and turn the decision into action.</h1>
+      <p class="lede">We serve founder- and owner-led businesses, professionally run organisations, and the institutions that support entrepreneurs, from accelerators to funds.</p>
+    </div>
+  </section>
+  <section class="proof"><div class="wrap">
+    <div class="p"><div class="v">1,500+</div><div class="k">ventures supported</div></div>
+    <div class="p"><div class="v">100+</div><div class="k">accelerator programmes</div></div>
+    <div class="p"><div class="v">40+</div><div class="k">partners</div></div>
+    <div class="p"><div class="v">India</div><div class="k">with work in the Gulf</div></div>
+  </div></section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">What our work spans</span><h2>From understanding the customer to the systems that sell to them.</h2></div></div>
+      <div class="grid g3 mt">
+        <div class="card rv"><h3>Customer &amp; market understanding</h3><p>Who buys, why, and what they compare you with.</p></div>
+        <div class="card rv"><h3>Positioning</h3><p>A clear reason to choose you, in your customer's words.</p></div>
+        <div class="card rv"><h3>Go-to-market strategy</h3><p>The channels and motions that fit your buyer.</p></div>
+        <div class="card rv"><h3>Pricing</h3><p>Prices and packaging that reflect the value delivered.</p></div>
+        <div class="card rv"><h3>Sales systems</h3><p>A repeatable pipeline your team can run and measure.</p></div>
+        <div class="card rv"><h3>Organisational processes</h3><p>The routines that keep growth going after we leave.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band alt" id="careers">
+    <div class="wrap">
+      <div class="head rv"><div><span class="label">Careers</span><h2>We're growing the team.</h2><p>Small pods, senior judgement, and AI that takes the busywork. If that's how you want to work, we'd like to hear from you.</p></div></div>
+      <div class="roles mt rv">
+        <div class="role"><div><h3>Head of Delivery</h3><div class="meta">Leadership · Full-time</div></div><p>Own quality and capacity across every cohort and sprint.</p><a class="cta line" href="#contact" data-topic="Careers">Apply</a></div>
+        <div class="role"><div><h3>Knowledge Engineer</h3><div class="meta">Data &amp; AI · Full-time</div></div><p>Build and run the Constraint Graph and our research agents.</p><a class="cta line" href="#contact" data-topic="Careers">Apply</a></div>
+        <div class="role"><div><h3>Partnerships Manager</h3><div class="meta">Growth · Full-time</div></div><p>Grow relationships with incubators, missions and funds.</p><a class="cta line" href="#contact" data-topic="Careers">Apply</a></div>
+        <div class="role"><div><h3>Consultant</h3><div class="meta">Delivery · Full-time</div></div><p>Run T-Sprints with founders, from diagnosis to playbook.</p><a class="cta line" href="#contact" data-topic="Careers">Apply</a></div>
+        <div class="role"><div><h3>Data Protection Officer</h3><div class="meta">Governance · Part-time</div></div><p>Own consent, anonymisation and DPDP compliance.</p><a class="cta line" href="#contact" data-topic="Careers">Apply</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="view" data-view="contact" hidden>
+  <section class="hero sub">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="kicker">Talk to us</span>
+      <h1>Tell us what's holding growth back.</h1>
+      <p class="lede">A senior member of the team reads every message and replies within two working days.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split" style="align-items:start">
+      <form class="form rv" id="contactForm" novalidate>
+        <div class="field"><span style="font-size:.875rem;font-weight:600">I'm getting in touch about</span>
+          <div class="chips" role="radiogroup" aria-label="Topic">
+            <input type="radio" name="topic" id="t1" value="Programme" checked><label for="t1">A programme</label>
+            <input type="radio" name="topic" id="t2" value="Founder"><label for="t2">My venture</label>
+            <input type="radio" name="topic" id="t3" value="Fund"><label for="t3">A fund</label>
+            <input type="radio" name="topic" id="t4" value="Gulf expansion"><label for="t4">Gulf expansion</label>
+            <input type="radio" name="topic" id="t5" value="Careers"><label for="t5">Careers</label>
+          </div>
+        </div>
+        <div class="grid g2" style="gap:18px">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-msg">What would you like help with?</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div><button class="cta" type="submit">Send message</button></div>
+        <p class="notice" id="formNote" role="status" hidden></p>
+      </form>
+      <div class="grid rv" style="gap:16px">
+        <div class="card"><h3>Programme heads</h3><p>We'll suggest a pilot on your next cohort and share a sample outcome dashboard.</p></div>
+        <div class="card"><h3>Founders</h3><p>We'll book a 30-minute call to understand where growth is stuck before proposing anything.</p></div>
+        <div class="card"><h3>Funds</h3><p>We'll walk you through a sample portfolio report and the pilot terms.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ GROWTH OS (management console) ============ -->
+<div class="view" data-view="console" hidden>
+  <section class="oshead">
+    <div class="wrap">
+      <div class="osbar">
+        <div>
+          <span class="kicker" style="color:var(--sky)">Growth OS · for the management team</span>
+          <h1>Run the growth plan, week by week.</h1>
+        </div>
+        <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="cta ghost sm" id="clearEx" type="button" hidden>Remove example data</button><button class="cta ghost sm" id="bkExport" type="button">Export backup</button><label class="cta ghost sm" for="bkIn" style="cursor:pointer">Restore backup</label><input type="file" id="bkIn" accept=".json,application/json" hidden><span class="mode" id="osMode">Loading…</span></span>
+      </div>
+      <nav class="ostabs" role="tablist" aria-label="Growth OS">
+        <button role="tab" data-tab="brief" aria-selected="true">This week</button>
+        <button role="tab" data-tab="pipe" aria-selected="false">Pipeline</button>
+        <button role="tab" data-tab="radar" aria-selected="false">Alumni radar</button>
+        <button role="tab" data-tab="gates" aria-selected="false">Gates &amp; risks</button>
+        <button role="tab" data-tab="plan" aria-selected="false">Scenario planner</button>
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap osbody">
+    <p class="osnote" id="osNote" hidden></p>
+
+    <!-- THIS WEEK -->
+    <section class="ospanel" data-panel="brief">
+      <div class="ostiles" id="briefTiles"></div>
+      <div class="os2">
+        <div class="oscard">
+          <div class="oshd"><h2>Actions for this week</h2><span class="muted small">Worked out from the pipeline, alumni list, gates and risk triggers</span></div>
+          <ol class="actions" id="briefActions"></ol>
+        </div>
+        <div class="oscard">
+          <div class="oshd"><h2>Weekly memo</h2></div>
+          <p class="muted small">A short memo for the Monday Growth Council, written from the live numbers on this page.</p>
+          <div class="btnrow"><button class="cta" id="memoBtn" type="button">Write the memo</button><button class="cta line" id="memoDl" type="button">Download brief (.md)</button></div>
+          <div class="aiout" id="memoOut" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="ospanel" data-panel="pipe" hidden>
+      <div class="oscard" id="inboxCard">
+        <div class="oshd"><h2>New from the website</h2><span class="muted small">Enquiries sent through the contact form</span></div>
+        <div id="inbox"></div>
+      </div>
+      <div class="oscard">
+        <div class="oshd"><h2>Weighted forecast vs 2027 targets</h2><span class="muted small">Each deal × the chance its stage converts</span></div>
+        <div id="forecast"></div>
+      </div>
+      <div class="oscard">
+        <div class="oshd"><h2>Pipeline</h2>
+          <div class="btnrow" style="margin:0"><select id="pipeFilter" aria-label="Filter by initiative"><option value="">All initiatives</option><option value="programme">Cohort OS</option><option value="founder">Growth Sprints</option><option value="fund">Portfolio Pulse</option><option value="gcc">GCC sprint</option></select>
+          <button class="cta line" type="button" id="addLeadBtn">Add a lead</button></div></div>
+        <form class="addlead" id="addLead" hidden>
+          <div class="field"><label for="al-name">Contact name</label><input id="al-name" required></div>
+          <div class="field"><label for="al-org">Organisation</label><input id="al-org" required></div>
+          <div class="field"><label for="al-seg">Initiative</label><select id="al-seg"><option value="programme">Cohort OS (programme)</option><option value="founder">Growth Sprint (founder)</option><option value="fund">Portfolio Pulse (fund)</option><option value="gcc">GCC sprint</option></select></div>
+          <div class="field"><label for="al-src">Source</label><select id="al-src"><option value="referral">Referral</option><option value="alumni">Alumni</option><option value="website">Website</option><option value="outbound">Outbound</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="al-note">What they need</label><input id="al-note" placeholder="e.g. Raised seed in October; conversion is stuck"></div>
+          <div class="btnrow" style="grid-column:1/-1"><button class="cta" type="submit">Add to pipeline</button><button class="cta line" type="button" id="addLeadCancel">Cancel</button></div>
+        </form>
+        <div class="tscroll"><table class="ostable" id="pipeTable"></table></div>
+      </div>
+      <div class="oscard" id="leadDetail" hidden></div>
+    </section>
+
+    <!-- ALUMNI RADAR -->
+    <section class="ospanel" data-panel="radar" hidden>
+      <div class="ostiles" id="radarTiles"></div>
+      <div class="oscard">
+        <div class="oshd"><h2>Who is ready for a Growth Sprint now</h2>
+          <div class="btnrow" style="margin:0">
+            <label class="cta line" for="csvIn" style="cursor:pointer">Upload alumni CSV</label><input type="file" id="csvIn" accept=".csv,text/csv" hidden>
+            <button class="cta line" type="button" id="tplBtn">Download CSV template</button>
+            <button class="cta" type="button" id="callListBtn">Export call list</button>
+          </div></div>
+        <p class="muted small" style="margin-top:-6px">Scoring: a recent funding round (up to 40), revenue stage (up to 20), a go-to-market constraint flagged in the programme diagnostic (up to 15), recent graduation (10) and round size (10). The chance of converting follows the plan's rates: 25% for ventures that just raised or graduated, 15% for funding alerts.</p>
+        <div class="tscroll"><table class="ostable" id="radarTable"></table></div>
+      </div>
+    </section>
+
+    <!-- GATES & RISKS -->
+    <section class="ospanel" data-panel="gates" hidden>
+      <div class="gatecards" id="gateCards"></div>
+      <div class="os2">
+        <div class="oscard">
+          <div class="oshd"><h2>Risk triggers</h2><span class="muted small">Early warnings from the risk register</span></div>
+          <div id="risks"></div>
+        </div>
+        <div class="oscard">
+          <div class="oshd"><h2>Enter this month's numbers</h2></div>
+          <form id="kpiForm" class="kpiform"></form>
+        </div>
+      </div>
+      <div class="oscard"><div class="oshd"><h2>Monthly history</h2></div><div class="tscroll"><table class="ostable" id="kpiTable"></table></div></div>
+    </section>
+
+    <!-- SCENARIO PLANNER -->
+    <section class="ospanel" data-panel="plan" hidden>
+      <div class="os2 plan">
+        <div class="oscard">
+          <div class="oshd"><h2>2029 assumptions</h2><button class="cta line" type="button" id="planReset">Reset to plan</button></div>
+          <div id="planInputs" class="planin"></div>
+        </div>
+        <div class="grid" style="gap:20px">
+          <div class="ostiles" id="planTiles" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+          <div class="oscard"><div class="oshd"><h2>Revenue by line, ₹ cr</h2></div><div id="planLines"></div></div>
+          <div class="oscard"><div class="oshd"><h2>What moves operating profit most</h2><span class="muted small">Each assumption moved 10% the wrong way, then the right way</span></div><div id="tornado"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<section class="ctaband" id="ctaband">
+  <div class="wrap">
+    <div><h2>Growth stalls on one constraint at a time.</h2><p>Let's find yours, fix it, and show the result a year from now.</p></div>
+    <div class="actions"><a class="cta" href="#contact">Talk to us</a><a class="cta ghost" href="#approach">See how we work</a></div>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#home" style="padding:0">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="2" opacity=".25"/><path d="M13 1a12 12 0 0 1 12 12" fill="none" stroke="#2251ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="13" r="4.2" fill="#00a9f4"/></svg>Thinking Spree</a>
+        <p>Venture growth and systems consulting. Clarity over complexity, skin in the game, systems over silver bullets.</p></div>
+      <div><h4>Solutions</h4><a href="#programmes">Cohort OS</a><a href="#founders">Growth Sprints</a><a href="#funds">Portfolio Pulse</a><a href="#gcc">GCC Market-Entry Sprint</a></div>
+      <div><h4>Company</h4><a href="#approach">Our approach</a><a href="#about">About</a><a href="#about" data-anchor="careers">Careers</a><a href="#contact">Contact</a><a href="#console">Team login · Growth OS</a></div>
+      <div><h4>Trust</h4><a href="#approach">Data &amp; consent</a><a href="#approach">Quality commitments</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Thinking Spree · Prepared for Thinking Spree's founders.</span><span>Founder data is handled with consent, in line with India's DPDP rules.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var views = {}; document.querySelectorAll('[data-view]').forEach(function(v){ views[v.dataset.view] = v; });
+  var menu = document.getElementById('menu'), burger = document.getElementById('burger');
+
+  /* Router */
+  function route(){
+    var id = (location.hash || '#home').slice(1);
+    if (!views[id]) id = 'home';
+    Object.keys(views).forEach(function(k){ views[k].hidden = k !== id; });
+    var v = views[id];
+    if (!reduce){ v.classList.remove('view'); void v.offsetWidth; v.classList.add('view'); }
+    document.querySelectorAll('.menu a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#'+id); });
+    document.getElementById('ctaband').hidden = id === 'contact' || id === 'console';
+    document.title = id === 'home' ? 'Thinking Spree' : (v.querySelector('.kicker') ? v.querySelector('.kicker').textContent.split('·')[0].trim() + ' · Thinking Spree' : 'Thinking Spree');
+    menu.classList.remove('open'); burger.setAttribute('aria-expanded','false');
+    var anchor = pendingAnchor; pendingAnchor = null;
+    window.scrollTo({top: anchor ? document.getElementById(anchor).offsetTop - 80 : 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+    startField(v); observe(v);
+  }
+  var pendingAnchor = null;
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (a.dataset.topic){ var r = document.querySelector('input[name="topic"][value="'+a.dataset.topic+'"]'); if (r) r.checked = true; }
+    if (a.dataset.anchor) pendingAnchor = a.dataset.anchor;
+    if (a.getAttribute('href') === location.hash){ e.preventDefault(); route(); }
+  });
+  window.addEventListener('hashchange', route);
+  burger.addEventListener('click', function(){ var o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+
+  /* Reveal on scroll (visible by default) */
+  var io = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'}) : null;
+  function observe(v){ if (!io) return; v.querySelectorAll('.rv').forEach(function(el){
+    el.classList.remove('in'); var r = el.getBoundingClientRect(); if (r.top > window.innerHeight) io.observe(el); }); }
+
+  /* Hero rotating audience */
+  var words = ['incubators','funded founders','venture funds','programme teams'], wi = 0, rot = document.getElementById('rot');
+  if (!reduce) setInterval(function(){ if (views.home.hidden) return; rot.classList.add('out');
+    setTimeout(function(){ wi = (wi+1)%words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 350); }, 2800);
+
+  /* Count-up */
+  if (!reduce) document.querySelectorAll('[data-count]').forEach(function(el){
+    var to = +el.dataset.count, t0 = null;
+    (function step(ts){ if(!t0) t0 = ts; var p = Math.min(1,(ts-t0)/1500), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(to*e).toLocaleString('en-IN'); if (p<1) requestAnimationFrame(step); })(performance.now());
+  });
+
+  /* Hero dot field: one dot per venture supported */
+  var active = null, raf = null;
+  function startField(v){
+    var cv = v.querySelector('canvas.field'); if (!cv) return;
+    cancelAnimationFrame(raf);
+    var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio||1), W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(Math.min(1500, W*H/480)), pts = [];
+    for (var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.06?1.8:1,hi:Math.random()<.22,vx:(Math.random()-.5)*.07,vy:(Math.random()-.5)*.07});
+    (function draw(){
+      ctx.clearRect(0,0,W,H);
+      for (var i=0;i<pts.length;i++){ var p = pts[i];
+        if (!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<0)p.x+=W; if(p.x>W)p.x-=W; if(p.y<0)p.y+=H; if(p.y>H)p.y-=H; }
+        var f = Math.min(1,(p.x/W)*1.7);
+        ctx.fillStyle = p.hi ? 'rgba(0,169,244,'+(.55*f)+')' : 'rgba(168,224,248,'+(.22*f)+')';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill(); }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    })();
+  }
+  var rs; window.addEventListener('resize', function(){ clearTimeout(rs); rs = setTimeout(function(){ var id=(location.hash||'#home').slice(1); startField(views[id]||views.home); }, 200); });
+
+  /* Constraint Graph: cases light up as they connect to the library */
+  var g = document.getElementById('graph'), NS = 'http://www.w3.org/2000/svg';
+  var labels = ['Pricing','Positioning','Channel fit','Sales system','Retention','Hiring','Onboarding','Unit economics'];
+  var cx = 230, cy = 200, nodes = [];
+  for (var i=0;i<26;i++){ var a = i/26*6.283 + (i%2?.12:0), rr = i%3===0 ? 165 : (i%3===1 ? 120 : 145);
+    nodes.push({x:cx+Math.cos(a)*rr*1.05, y:cy+Math.sin(a)*rr*.88}); }
+  var html = '';
+  nodes.forEach(function(n,i){ html += '<line class="ln" data-i="'+i+'" x1="'+cx+'" y1="'+cy+'" x2="'+n.x.toFixed(1)+'" y2="'+n.y.toFixed(1)+'"/>'; });
+  nodes.forEach(function(n,i){ html += '<circle class="nd" data-i="'+i+'" cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="6"/>'; });
+  html += '<circle class="core" cx="'+cx+'" cy="'+cy+'" r="54"/><text class="ct" x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle">Constraint</text><text class="ct" x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle">library</text>';
+  labels.forEach(function(l,i){ var n = nodes[i*3+1]; if(!n) return; var dx = n.x>cx?12:-12;
+    html += '<text x="'+(n.x+dx).toFixed(1)+'" y="'+(n.y+4).toFixed(1)+'" text-anchor="'+(n.x>cx?'start':'end')+'" font-size="12">'+l+'</text>'; });
+  g.innerHTML = html;
+  var gi = 0;
+  function pulse(){ var on = [gi%26,(gi+9)%26,(gi+17)%26];
+    g.querySelectorAll('.ln,.nd').forEach(function(el){ el.classList.toggle('on', on.indexOf(+el.dataset.i) > -1); }); gi++; }
+  pulse(); if (!reduce) setInterval(function(){ if (!views.approach.hidden) pulse(); }, 1100);
+
+  /* Contact form: not connected to an inbox in this build */
+  var form = document.getElementById('contactForm'), note = document.getElementById('formNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var missing = ['f-name','f-email','f-msg'].filter(function(id){ return !document.getElementById(id).value.trim(); });
+    if (missing.length){ note.hidden = false; note.style.background='var(--paper)'; note.style.color='var(--fg)'; note.textContent = 'Please add your name, work email and a short message.'; document.getElementById(missing[0]).focus(); return; }
+    note.hidden = false; note.style.background=''; note.style.color='';
+    note.textContent = 'Sending…';
+    var topicEl = document.querySelector('input[name="topic"]:checked');
+    var payload = { name: document.getElementById('f-name').value.trim(), email: document.getElementById('f-email').value.trim(), org: document.getElementById('f-org').value.trim(), msg: document.getElementById('f-msg').value.trim(), topic: topicEl ? topicEl.value : 'Other' };
+    (window.tsEnquiry ? window.tsEnquiry(payload) : Promise.resolve('Your message is ready, but this view can\'t send it.')).then(function(m){ note.textContent = m; if (/^Thanks/.test(m)) form.reset(); });
+  });
+
+  route();
+})();
+</script>
+<script>
+/* ================= Growth OS ================= */
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5;
+const fmtL = x => { x = +x || 0; return Math.abs(x) >= 100 ? '₹' + (x/100).toFixed(2) + ' cr' : '₹' + x.toFixed(1) + ' L'; };
+const pct = x => Math.round(x*100) + '%';
+const clamp = (x,a,b) => Math.max(a, Math.min(b, x));
+
+/* ---------- plan constants (from the three-year model) ---------- */
+const SEG = {
+  programme: { label:'Cohort OS', value:17.4, target:290, unit:'cohort' },
+  founder:   { label:'Growth Sprint', value:7.8, target:220, unit:'sprint' },
+  fund:      { label:'Portfolio Pulse', value:9.0, target:5, unit:'fund-year' },
+  gcc:       { label:'GCC sprint', value:8.5, target:17, unit:'sprint' }
+};
+const STAGES = [['new','New',.10],['contacted','Contacted',.20],['call','Call held',.35],['proposal','Proposal sent',.55],['won','Won',1],['lost','Lost',0]];
+const STAGE_P = Object.fromEntries(STAGES.map(s => [s[0], s[2]]));
+const STAGE_L = Object.fromEntries(STAGES.map(s => [s[0], s[1]]));
+const SRC_L = { referral:'Referral', alumni:'Alumni', website:'Website', outbound:'Outbound' };
+
+/* ---------- state ---------- */
+const S = { mode:'demo', leads:new Map(), alumni:new Map(), kpis:new Map(), enq:[], db:null, user:null, uid:null, sel:null, tab:'brief' };
+let sampleFn, dlFn;
+
+/* ---------- example data (demo mode; same rows Claude seeds for the live view) ---------- */
+/*EXAMPLES_START*/
+function exampleData(now){
+  const d = n => now - n*DAY;
+  return {
+    leads: [
+      { id:'ex-l1', name:'Ananya R.', org:'State startup mission (example)', seg:'programme', src:'referral', stage:'call', createdAt:d(12), lastTouch:d(4), note:'Funder now reviews outcomes; wants a pilot on the March cohort', example:true },
+      { id:'ex-l2', name:'Rohit M.', org:'University incubator (example)', seg:'programme', src:'website', stage:'new', createdAt:d(3), lastTouch:d(3), note:'Asked about the outcome dashboard for 18 ventures', example:true },
+      { id:'ex-l3', name:'Kavya S.', org:'Fintech alumni venture (example)', seg:'founder', src:'alumni', stage:'proposal', createdAt:d(15), lastTouch:d(6), note:'Raised seed in October; conversion from demo to paid is stuck', example:true },
+      { id:'ex-l4', name:'Imran K.', org:'Agritech alumni venture (example)', seg:'founder', src:'website', stage:'new', createdAt:d(1), lastTouch:d(1), note:'Closed pre-Series A last month, pricing is the problem', example:true },
+      { id:'ex-l5', name:'Meera J.', org:'Seed fund, ₹180 cr (example)', seg:'fund', src:'referral', stage:'contacted', createdAt:d(9), lastTouch:d(9), note:'LPs asking for portfolio value-add reporting', example:true },
+      { id:'ex-l6', name:'Arjun P.', org:'D2C alumni venture (example)', seg:'gcc', src:'alumni', stage:'new', createdAt:d(5), lastTouch:d(5), note:'Planning a Dubai launch in Q2', example:true },
+      { id:'ex-l7', name:'Neha T.', org:'Healthtech alumni venture (example)', seg:'founder', src:'referral', stage:'won', createdAt:d(30), lastTouch:d(8), note:'Sprint starts next month; 50% advance received', example:true }
+    ],
+    alumni: [
+      ['Fintech venture A','Accelerator 2024',2024,2,3.5,'revenue','go-to-market',5,true],
+      ['Agritech venture B','State mission 2023',2023,1,6,'scaling','pricing',14,true],
+      ['Edtech venture C','University 2024',2024,9,1.2,'revenue','sales system',4,true],
+      ['Healthtech venture D','Accelerator 2023',2023,4,2.0,'revenue','go-to-market',20,false],
+      ['SaaS venture E','Accelerator 2024',2024,14,0.8,'revenue','positioning',3,true],
+      ['Climate venture F','State mission 2024',2024,3,1.5,'pre-revenue','go-to-market',6,true],
+      ['D2C venture G','University 2023',2023,null,0,'revenue','pricing',18,true],
+      ['Logistics venture H','Accelerator 2024',2024,6,4.0,'scaling','sales system',8,true],
+      ['Mobility venture I','State mission 2023',2023,22,1.0,'pre-revenue','team',30,true],
+      ['Deeptech venture J','Accelerator 2024',2024,5,2.5,'pre-revenue','positioning',2,true],
+      ['Retail-tech venture K','University 2024',2024,11,0.6,'revenue','go-to-market',9,true],
+      ['HR-tech venture L','Accelerator 2023',2023,null,0,'pre-revenue','product',26,true]
+    ].map((r,i) => ({ id:'ex-a'+(i+1), venture:r[0]+' (example)', programme:r[1], cohort:r[2], monthsSinceRound:r[3], roundCr:r[4], stage:r[5], constraint:r[6], monthsSinceGrad:r[7], consent:r[8], example:true })),
+    kpis: [
+      { id:'2027-01', month:'2027-01', cohortLOIs:1, casesCodified:180, sprintsSigned:1, grossMargin:37, hoursPerVenture:27, pulseConversions:0, gccSprints:0, hubMoU:0, uaeRevenueL:0, uaeContribution:0, uaeRenewals:0, renewalRate:70, nps:62, reworkPct:8, daysToCash:58, founderDelivery:55, example:true },
+      { id:'2027-02', month:'2027-02', cohortLOIs:3, casesCodified:390, sprintsSigned:2, grossMargin:39, hoursPerVenture:26, pulseConversions:0, gccSprints:0, hubMoU:0, uaeRevenueL:0, uaeContribution:0, uaeRenewals:0, renewalRate:72, nps:58, reworkPct:9, daysToCash:61, founderDelivery:48, example:true }
+    ]
+  };
+}
+/*EXAMPLES_END*/
+
+function loadExamples(){
+  const ex = exampleData(Date.now());
+  S.leads = new Map(ex.leads.map(x => [x.id, x]));
+  S.alumni = new Map(ex.alumni.map(x => [x.id, x]));
+  S.kpis = new Map(ex.kpis.map(x => [x.id, x]));
+  S.enq = [{ key:'ex-e1', owner:null, idx:0, name:'Sana V.', email:'founder@example.com', org:'Alumni venture, Cohort 2024 (example)', topic:'Founder', msg:'We just closed our seed round. Conversion is our bottleneck.', at:Date.now()-5*3600e3, example:true }];
+}
+
+/* ---------- store ---------- */
+async function put(col, obj){
+  const clean = JSON.parse(JSON.stringify(obj));
+  if (S.mode === 'live'){
+    try { await S.db.collection(col).doc(clean.id).set(clean); }
+    catch(e){ flash(e && e.code === 'quota_exceeded' ? 'The database is full. Remove old rows to add more.' : 'That change could not be saved. Check your access and try again.'); }
+  } else { mapFor(col).set(clean.id, clean); renderAll(); }
+}
+async function del(col, id){
+  if (S.mode === 'live'){ try { await S.db.collection(col).doc(id).delete(); } catch(e){ flash('That row could not be removed.'); } }
+  else { mapFor(col).delete(id); renderAll(); }
+}
+function mapFor(col){ return col === 'leads' ? S.leads : col === 'alumni' ? S.alumni : S.kpis; }
+function flash(msg){ const n = $('osNote'); n.hidden = false; n.textContent = msg; }
+
+/* ---------- scoring ---------- */
+function addWorkdays(ts, n){ const d = new Date(ts); let k = 0; while (k < n){ d.setDate(d.getDate()+1); const w = d.getDay(); if (w !== 0 && w !== 6) k++; } return d.getTime(); }
+function leadScore(l){
+  let s = ({referral:25, alumni:20, website:10, outbound:5})[l.src] || 5;
+  s += ({programme:30, founder:25, fund:15, gcc:15})[l.seg] || 10;
+  const age = (Date.now() - (l.createdAt||0)) / DAY; s += age <= 2 ? 20 : age <= 7 ? 12 : age <= 21 ? 6 : 0;
+  const n = (l.note || '').toLowerCase();
+  if (/raised|seed|series|funded|round|grant/.test(n)) s += 15;
+  if (/conversion|pricing|sales|go-to-market|gtm|pipeline|outcome|dashboard|lp/.test(n)) s += 10;
+  return clamp(Math.round(s), 0, 100);
+}
+function leadSLA(l){
+  const now = Date.now();
+  if (l.stage === 'new'){ const due = addWorkdays(l.createdAt, 2); const late = Math.ceil((now - due)/DAY); return late > 0 ? { cls:'red', t:'Reply overdue ' + late + 'd', late } : { cls:'amb', t:'Reply in ' + Math.max(0, Math.ceil((due-now)/DAY)) + 'd', late:0 }; }
+  const idle = Math.floor((now - (l.lastTouch||l.createdAt)) / DAY);
+  if (l.stage === 'proposal' && idle >= 3) return { cls:'red', t:'Follow up (' + idle + 'd)', late:idle };
+  if ((l.stage === 'contacted' || l.stage === 'call') && idle >= 7) return { cls:'amb', t:'Idle ' + idle + 'd', late:idle };
+  if (l.stage === 'won') return { cls:'grn', t:'Won', late:0 };
+  if (l.stage === 'lost') return { cls:'', t:'Closed', late:0 };
+  return { cls:'grn', t:'On track', late:0 };
+}
+function nextAction(l){
+  return ({ new:'Reply and offer a 30-minute call', contacted:'Book the call', call:'Send the proposal', proposal: l.seg === 'founder' ? 'Follow up; offer the two-phase option if price is the blocker' : 'Follow up on the proposal', won: l.seg === 'programme' ? 'Collect the 40% advance; schedule intake 14 days before the cohort' : 'Collect the 50% advance; book the constraint call', lost:'Log the reason' })[l.stage];
+}
+function alumniScore(a){
+  let s = 0; const why = [];
+  const m = a.monthsSinceRound;
+  if (m !== null && m !== '' && !isNaN(m)){ const v = +m; if (v <= 3){ s += 40; why.push('raised ' + v + ' mo ago'); } else if (v <= 6){ s += 30; why.push('raised ' + v + ' mo ago'); } else if (v <= 12){ s += 15; why.push('raised ' + v + ' mo ago'); } }
+  if ((+a.roundCr||0) >= 2){ s += 10; why.push('₹' + (+a.roundCr) + ' cr round'); }
+  const st = ({ scaling:20, revenue:15, 'pre-revenue':5 })[(a.stage||'').toLowerCase()] || 0; s += st; if (st >= 15) why.push(a.stage);
+  const c = (a.constraint||'').toLowerCase();
+  if (/go-to-market|gtm|pricing|sales/.test(c)){ s += 15; why.push(c + ' flagged'); } else if (c){ s += 8; }
+  const g = +a.monthsSinceGrad; if (!isNaN(g) && a.monthsSinceGrad !== null && a.monthsSinceGrad !== '' && g <= 6){ s += 10; why.push('graduated ' + g + ' mo ago'); }
+  s = clamp(s, 0, 100);
+  const p = s >= 70 ? .25 : s >= 50 ? .15 : s >= 30 ? .07 : .02;
+  return { s, p, ev: p * 7.8, why };
+}
+
+/* ---------- gates ---------- */
+const GATES = [
+  { id:'g1', name:'Gate 1', due:'2027-03', crit:[['cohortLOIs','≥',4,'Cohort LOIs at new price'],['casesCodified','≥',600,'Cases codified'],['sprintsSigned','≥',3,'Growth Sprints signed']], pass:'Release the Q2 tranche and hire as planned.', fail:'Keep the old pricing and delay new hires.' },
+  { id:'g2', name:'Gate 2', due:'2027-12', crit:[['grossMargin','≥',45,'Gross margin %',40],['hoursPerVenture','≤',22,'Hours per venture',28],['sprintsSigned','≥',20,'Sprints signed'],['pulseConversions','≥',1,'Pulse pilots converted',0,'2027-10']], pass:'Release the 2028 budget.', fail:'Stop Portfolio Pulse.' },
+  { id:'u1', name:'Gate U1 · UAE', due:'2027-12', start:'2027-07', crit:[['gccSprints','≥',2,'Paid GCC sprints'],['hubMoU','≥',1,'Hub MoUs']], pass:'Fund the first hub cohort in 2028.', fail:'Stop the UAE with ₹6 L spent.' },
+  { id:'u2', name:'Gate U2 · UAE', due:'2028-12', start:'2028-01', crit:[['uaeRevenueL','≥',70,'UAE revenue, ₹ L'],['uaeContribution','≥',30,'UAE contribution %'],['uaeRenewals','≥',1,'Hub renewals']], pass:'Take the free-zone licence and hire local BD.', fail:'Stay remote; no UAE presence.' }
+];
+const PLAN_START = '2027-01';
+const mIdx = m => { const [y,mo] = m.split('-').map(Number); return y*12 + mo - 1; };
+function latestKPI(){ const ks = [...S.kpis.values()].sort((a,b) => a.month < b.month ? 1 : -1); return ks[0] || null; }
+function evalGate(g, k){
+  const asOf = k ? k.month : null;
+  const frac = st => asOf ? clamp((mIdx(asOf) - mIdx(st) + 1) / (mIdx(g.due) - mIdx(st) + 1), 0, 1) : 0;
+  const f = frac(g.start || PLAN_START);
+  const rows = g.crit.map(([field, op, target, label, start = 0, from]) => {
+    const v = k ? +(k[field] ?? 0) : 0;
+    const f = frac(from || g.start || PLAN_START);
+    const met = op === '≥' ? v >= target : (v > 0 && v <= target);
+    const pace = start + (target - start) * f;
+    const onPace = met || (op === '≥' ? v >= pace : (v > 0 && v <= pace));
+    const prog = op === '≥' ? clamp((v - start) / (target - start), 0, 1) : (v > 0 ? clamp((start - v) / (start - target), 0, 1) : 0);
+    return { label, v, target, op, met, onPace, pace, prog };
+  });
+  const allMet = rows.every(r => r.met), behind = rows.filter(r => !r.onPace);
+  const past = asOf && mIdx(asOf) >= mIdx(g.due);
+  let verdict;
+  if (!k) verdict = { cls:'v-track', h:'No data yet', t:'Enter monthly numbers to track this gate.' };
+  else if (allMet) verdict = { cls:'v-go', h:'Cleared · continue', t:g.pass };
+  else if (past) verdict = { cls:'v-stop', h:'Missed · act now', t:g.fail };
+  else if (behind.length) verdict = { cls:'v-risk', h:'At risk', t:'Behind pace on ' + behind.map(r => r.label.toLowerCase()).join(', ') + '. If it isn\'t met: ' + g.fail.charAt(0).toLowerCase() + g.fail.slice(1) };
+  else verdict = { cls:'v-track', h:'On track', t:'Every measure is at or ahead of pace.' };
+  return { rows, verdict, f, behind };
+}
+function daysTo(m){ const [y,mo] = m.split('-').map(Number); return Math.ceil((new Date(y, mo, 0, 23, 59).getTime() - Date.now()) / DAY); }
+
+function riskList(){
+  const k = latestKPI(); const out = [];
+  const unconsented = [...S.alumni.values()].filter(a => a.consent === false || a.consent === 'false' || a.consent === 'no').length;
+  const add = (name, fired, detail) => out.push({ name, fired, detail });
+  if (!k){ add('Monthly numbers', null, 'Enter a month on the right to switch the triggers on'); }
+  else {
+    add('Free AI programmes undercut Cohort OS', k.renewalRate < 60, 'Renewals ' + k.renewalRate + '% (trigger: below 60%)');
+    add('Quality slips as juniors and AI deliver', k.nps < 50 || k.reworkPct > 10, 'NPS ' + k.nps + ', rework ' + k.reworkPct + '% (trigger: NPS below 50 or rework above 10%)');
+    add('Grant-funded clients pay late', k.daysToCash > 75, k.daysToCash + ' days to cash (trigger: above 75)');
+    add('Founders balk at ₹7.5 L sprints', mIdx(k.month) >= mIdx('2027-03') && k.sprintsSigned < 3, k.sprintsSigned + ' sprints signed (trigger: fewer than 3 by Gate 1)');
+    add('Founder bandwidth, key-person risk', mIdx(k.month) >= mIdx('2027-06') && k.founderDelivery > 40, 'Founders at ' + k.founderDelivery + '% delivery (trigger: above 40% after Q2)');
+  }
+  add('Consent gaps under DPDP', unconsented > 0, unconsented + ' alumni records without consent (trigger: any)');
+  return out;
+}
+
+/* ---------- renderers ---------- */
+const leadsArr = () => [...S.leads.values()];
+function forecast(){
+  const by = {}; Object.keys(SEG).forEach(k => by[k] = { w:0, won:0 });
+  leadsArr().forEach(l => { if (!SEG[l.seg]) return; const v = SEG[l.seg].value; by[l.seg].w += v * (STAGE_P[l.stage] ?? 0); if (l.stage === 'won') by[l.seg].won += v; });
+  return by;
+}
+function renderBrief(){
+  const leads = leadsArr(), fc = forecast();
+  const overdue = leads.filter(l => l.stage === 'new' && leadSLA(l).late > 0);
+  const wTot = Object.values(fc).reduce((s,x) => s + x.w, 0), tTot = Object.values(SEG).reduce((s,x) => s + x.target, 0);
+  const k = latestKPI();
+  const sprints = Math.max(k ? +k.sprintsSigned : 0, leads.filter(l => l.seg === 'founder' && l.stage === 'won').length);
+  const nextGate = GATES.find(g => daysTo(g.due) >= 0) || GATES[GATES.length-1];
+  const ev = evalGate(nextGate, k);
+  $('briefTiles').innerHTML = [
+    tile('Replies overdue', overdue.length, overdue.length ? 'Website promise: reply within 2 working days' : 'All enquiries answered in time', overdue.length ? 'bad' : 'ok'),
+    tile('Weighted pipeline', fmtL(wTot), 'vs ₹' + (tTot/100).toFixed(1) + ' cr 2027 target', '', wTot / tTot),
+    tile('Sprints signed', sprints + ' / 3', 'Gate 1 target, March 2027', sprints >= 3 ? 'ok' : 'warn', sprints / 3),
+    tile(nextGate.name + ' in ' + Math.max(0, daysTo(nextGate.due)) + ' days', ev.verdict.h, ev.behind.length ? ev.behind.length + ' measure(s) behind pace' : 'As of ' + (k ? k.month : 'no data'), ev.verdict.cls === 'v-go' || ev.verdict.cls === 'v-track' ? 'ok' : ev.verdict.cls === 'v-stop' ? 'bad' : 'warn')
+  ].join('');
+  const acts = buildActions();
+  $('briefActions').innerHTML = acts.length ? acts.map((a,i) => `<li><div><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div><button class="go" data-go="${esc(a.go)}" data-lead="${esc(a.lead||'')}" type="button">Open →</button></li>`).join('') : '<li><div><b>Nothing urgent</b><span>Every lead is on track and every gate is on pace.</span></div></li>';
+}
+function tile(label, val, sub, cls, prog){
+  return `<div class="tile ${cls||''}"><div class="tlb">${esc(label)}</div><div class="tv">${esc(val)}</div><div class="ts">${esc(sub)}</div>${prog != null ? `<div class="meterbar"><i style="width:${clamp(prog,0,1)*100}%"></i></div>` : ''}</div>`;
+}
+function buildActions(){
+  const out = [], leads = leadsArr();
+  leads.filter(l => l.stage === 'new').map(l => [l, leadSLA(l)]).sort((a,b) => b[1].late - a[1].late).forEach(([l,s]) => out.push({ p: s.late > 0 ? 100 + s.late : 60, t:(s.late > 0 ? 'Reply to ' : 'Reply soon to ') + l.name + ', ' + l.org, d: s.t + ' · ' + SEG[l.seg].label + ' · score ' + leadScore(l), go:'pipe', lead:l.id }));
+  leads.filter(l => l.stage === 'proposal' && leadSLA(l).late >= 3).forEach(l => out.push({ p:90, t:'Follow up the proposal with ' + l.name, d: 'No contact for ' + leadSLA(l).late + ' days · ' + fmtL(SEG[l.seg].value), go:'pipe', lead:l.id }));
+  leads.filter(l => l.stage === 'call').forEach(l => out.push({ p:80, t:'Send the proposal to ' + l.name, d: l.org + ' · ' + SEG[l.seg].label, go:'pipe', lead:l.id }));
+  const inPipe = new Set(leads.map(l => l.alumniId).filter(Boolean));
+  [...S.alumni.values()].map(a => [a, alumniScore(a)]).filter(([a,s]) => s.s >= 70 && !inPipe.has(a.id)).sort((a,b) => b[1].s - a[1].s).slice(0,3).forEach(([a,s]) => out.push({ p:70, t:'Call ' + a.venture, d:'Readiness ' + s.s + ': ' + s.why.join(', '), go:'radar' }));
+  const k = latestKPI();
+  GATES.forEach(g => { const e = evalGate(g, k); if (k && daysTo(g.due) >= -31) e.behind.forEach(r => out.push({ p:75, t:g.name + ': ' + r.label.toLowerCase() + ' behind pace', d: r.v + ' now; ' + (r.op === '≥' ? Math.ceil(r.pace) : Math.floor(r.pace)) + ' expected by ' + k.month + '; ' + r.target + ' needed by ' + g.due, go:'gates' })); });
+  riskList().filter(r => r.fired).forEach(r => out.push({ p:85, t:'Risk trigger: ' + r.name, d:r.detail, go:'gates' }));
+  S.enq.filter(e => !e.done).forEach(e => out.push({ p:95, t:'New website enquiry from ' + (e.name || 'a visitor'), d:(e.topic || '') + ' · add it to the pipeline', go:'pipe' }));
+  return out.sort((a,b) => b.p - a.p).slice(0, 8);
+}
+function briefMarkdown(){
+  const fc = forecast(), k = latestKPI(), acts = buildActions();
+  let md = `# Growth OS weekly brief\n\n${new Date().toDateString()}\n\n## Actions\n` + acts.map((a,i) => `${i+1}. **${a.t}** — ${a.d}`).join('\n');
+  md += `\n\n## Weighted pipeline vs 2027 target\n` + Object.entries(SEG).map(([key,s]) => `- ${s.label}: ${fmtL(fc[key].w)} weighted, ${fmtL(fc[key].won)} won, target ${fmtL(s.target)}`).join('\n');
+  md += `\n\n## Gates (as of ${k ? k.month : 'no data'})\n` + GATES.map(g => { const e = evalGate(g,k); return `- ${g.name} (${g.due}): ${e.verdict.h}. ${e.verdict.t}`; }).join('\n');
+  md += `\n\n## Risk triggers\n` + riskList().map(r => `- ${r.fired ? 'FIRED' : r.fired === null ? 'n/a' : 'ok'}: ${r.name} (${r.detail})`).join('\n') + '\n';
+  return md;
+}
+
+function renderPipe(){
+  // inbox
+  const open = S.enq.filter(e => !e.done);
+  $('inbox').innerHTML = open.length ? `<div class="tscroll"><table class="ostable"><thead><tr><th>From</th><th>Topic</th><th>Message</th><th>Received</th><th></th></tr></thead><tbody>${open.map(e => `<tr><td><span class="nm">${esc(e.name)}</span><span class="sub">${esc(e.org || '')}${e.email ? ' · ' + esc(e.email) : ''}</span></td><td><span class="pill blu">${esc(e.topic)}</span></td><td style="max-width:360px">${esc(e.msg)}</td><td>${esc(ago(e.at))}</td><td class="r">${e.topic === 'Careers' ? '<span class="muted small">Not a sales lead</span> ' : `<button class="lnk" data-enq-add="${esc(e.key)}" type="button">Add to pipeline</button> `}<button class="lnk" data-enq-done="${esc(e.key)}" type="button" style="color:var(--muted)">Dismiss</button></td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">No new enquiries. Messages sent through the website\'s contact form appear here.</div>';
+  // forecast
+  const fc = forecast();
+  $('forecast').innerHTML = '<div class="fc">' + Object.entries(SEG).map(([key,s]) => { const w = fc[key].w, mx = Math.max(s.target, w) * 1.1; return `<div class="fcrow"><span>${esc(s.label)}</span><div class="bar"><i style="width:${w/mx*100}%"></i><u style="left:${s.target/mx*100}%"></u></div><span class="v">${fmtL(w)} <span class="muted">/ ${fmtL(s.target)}</span></span></div>`; }).join('') + '</div><p class="muted small" style="margin-top:12px">Line = 2027 revenue target. Stage odds: new 10%, contacted 20%, call held 35%, proposal 55%, won 100%.</p>';
+  // table
+  const f = $('pipeFilter').value;
+  const rows = leadsArr().filter(l => !f || l.seg === f).map(l => [l, leadScore(l), leadSLA(l)]).sort((a,b) => (b[2].late - a[2].late) || (b[1] - a[1]));
+  $('pipeTable').innerHTML = rows.length ? `<thead><tr><th>Lead</th><th>Initiative</th><th>Source</th><th>Score</th><th>Stage</th><th>Status</th><th>Next step</th><th class="r">Value</th></tr></thead><tbody>${rows.map(([l,sc,sla]) => `<tr class="${S.sel === l.id ? 'sel' : ''}"><td><button class="lnk nm" data-open="${esc(l.id)}" type="button" style="color:var(--fg);font-size:.875rem">${esc(l.name)}</button><span class="sub">${esc(l.org)}</span></td><td>${esc(SEG[l.seg]?.label || l.seg)}</td><td>${esc(SRC_L[l.src] || l.src)}</td><td><span class="score"><i><s style="width:${sc}%"></s></i><b>${sc}</b></span></td><td><select data-stage="${esc(l.id)}" aria-label="Stage for ${esc(l.name)}">${STAGES.map(s => `<option value="${s[0]}"${s[0] === l.stage ? ' selected' : ''}>${s[1]}</option>`).join('')}</select></td><td><span class="pill ${sla.cls}">${esc(sla.t)}</span></td><td style="max-width:240px" class="small">${esc(nextAction(l))}</td><td class="r">${fmtL(SEG[l.seg]?.value || 0)}</td></tr>`).join('')}</tbody>`
+    : '<tbody><tr><td class="empty">No leads yet. Add one above, or add enquiries from the website.</td></tr></tbody>';
+  renderDetail();
+}
+function ago(ts){ const h = (Date.now() - ts) / 36e5; return h < 1 ? 'just now' : h < 24 ? Math.round(h) + ' h ago' : Math.round(h/24) + ' d ago'; }
+
+function renderDetail(){
+  const box = $('leadDetail'), l = S.sel && S.leads.get(S.sel);
+  if (!l){ box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="oshd"><h2>${esc(l.name)} · ${esc(l.org)}</h2><button class="lnk" type="button" data-close>Close</button></div>
+  <div class="detailgrid">
+    <div><dl class="kv"><dt>Initiative</dt><dd>${esc(SEG[l.seg].label)} · ${fmtL(SEG[l.seg].value)} per ${SEG[l.seg].unit}</dd><dt>Stage</dt><dd>${esc(STAGE_L[l.stage])}</dd><dt>Score</dt><dd>${leadScore(l)} / 100</dd><dt>Status</dt><dd>${esc(leadSLA(l).t)}</dd><dt>Next step</dt><dd>${esc(nextAction(l))}</dd><dt>What they need</dt><dd>${esc(l.note || '—')}</dd></dl>
+      <div class="btnrow"><button class="cta sm" type="button" data-touch="${esc(l.id)}">Log contact today</button><button class="cta line sm" type="button" data-proposal="${esc(l.id)}">Download proposal</button><button class="cta line sm" type="button" data-del="${esc(l.id)}">Remove</button></div></div>
+    <div><div class="btnrow" style="margin-top:0"><button class="cta sm" type="button" data-diag="${esc(l.id)}">AI pre-diagnostic</button><button class="cta line sm" type="button" data-reply="${esc(l.id)}">Draft a reply</button></div>
+      <div class="aiout" id="aiBox"${l.diag ? '' : ' hidden'}>${l.diag ? esc(l.diag) : ''}</div></div>
+  </div>`;
+}
+
+function renderRadar(){
+  const inPipe = new Set(leadsArr().map(l => l.alumniId).filter(Boolean));
+  const rows = [...S.alumni.values()].map(a => [a, alumniScore(a)]).sort((a,b) => b[1].s - a[1].s);
+  const ready = rows.filter(r => r[1].s >= 70).length, exp = rows.reduce((s,r) => s + r[1].p, 0), ev = rows.reduce((s,r) => s + r[1].ev, 0);
+  const unc = rows.filter(r => r[0].consent === false || r[0].consent === 'false' || r[0].consent === 'no').length;
+  $('radarTiles').innerHTML = [tile('Alumni scanned', rows.length, 'From the uploaded list', ''), tile('Ready now', ready, 'Score 70 or more', ready ? 'ok' : ''), tile('Expected sprints', exp.toFixed(1), 'Sum of each venture\'s chance', '', exp / 23), tile('Expected value', fmtL(ev), unc ? unc + ' without consent: get it before outreach' : 'Sprint fees only, before retainers', unc ? 'warn' : '')].join('');
+  $('radarTable').innerHTML = rows.length ? `<thead><tr><th>Venture</th><th>Readiness</th><th>Why</th><th class="r">Chance</th><th class="r">Expected</th><th>Consent</th><th></th></tr></thead><tbody>${rows.map(([a,s]) => `<tr><td><span class="nm">${esc(a.venture)}</span><span class="sub">${esc(a.programme || '')}</span></td><td><span class="score"><i><s style="width:${s.s}%"></s></i><b>${s.s}</b></span></td><td class="small" style="max-width:300px">${esc(s.why.join(' · ') || 'No recent trigger')}</td><td class="r">${pct(s.p)}</td><td class="r">${fmtL(s.ev)}</td><td>${a.consent === false || a.consent === 'false' || a.consent === 'no' ? '<span class="pill red">Missing</span>' : '<span class="pill grn">Yes</span>'}</td><td class="r">${inPipe.has(a.id) ? '<span class="pill blu">In pipeline</span>' : `<button class="lnk" data-alum="${esc(a.id)}" type="button">Add to pipeline</button>`}</td></tr>`).join('')}</tbody>`
+    : '<tbody><tr><td class="empty">Upload the alumni list as a CSV to rank who to call first. Download the template to see the columns.</td></tr></tbody>';
+}
+
+const KFIELDS = [['cohortLOIs','Cohort LOIs signed (to date)'],['casesCodified','Cases codified (to date)'],['sprintsSigned','Sprints signed (to date)'],['grossMargin','Gross margin %'],['hoursPerVenture','Hours per venture'],['pulseConversions','Pulse pilots converted'],['gccSprints','Paid GCC sprints'],['hubMoU','Hub MoUs signed'],['uaeRevenueL','UAE revenue, ₹ L'],['uaeContribution','UAE contribution %'],['uaeRenewals','UAE hub renewals'],['renewalRate','Partner renewal rate %'],['nps','NPS'],['reworkPct','Deliverables reworked %'],['daysToCash','Days to cash'],['founderDelivery','Founder time in delivery %']];
+function renderGates(){
+  const k = latestKPI();
+  $('gateCards').innerHTML = GATES.map(g => { const e = evalGate(g, k); return `<div class="gate"><div><span class="pill">${esc(g.due)}</span><h3 style="margin-top:8px">${esc(g.name)}</h3></div><div class="crit">${e.rows.map(r => `<div class="c"><div><span>${esc(r.label)}</span><b>${esc(r.v)} / ${r.op}${esc(r.target)}</b></div><div class="mb"><i style="width:${r.prog*100}%;background:${r.met ? '#1f9d63' : r.onPace ? 'var(--blue)' : '#e0a23a'}"></i></div></div>`).join('')}</div><div class="verdict ${e.verdict.cls}"><b>${esc(e.verdict.h)}</b>${esc(e.verdict.t)}</div></div>`; }).join('');
+  $('risks').innerHTML = riskList().map(r => `<div class="riskrow"><div>${esc(r.name)}<span>${esc(r.detail)}</span></div><span class="pill ${r.fired ? 'red' : r.fired === null ? '' : 'grn'}">${r.fired ? 'Fired' : r.fired === null ? 'Waiting' : 'Clear'}</span></div>`).join('');
+  const ks = [...S.kpis.values()].sort((a,b) => a.month < b.month ? -1 : 1);
+  $('kpiTable').innerHTML = ks.length ? `<thead><tr><th>Month</th>${KFIELDS.map(f => `<th class="r">${esc(f[1].replace(/ \(to date\)/,''))}</th>`).join('')}<th></th></tr></thead><tbody>${ks.map(k => `<tr><td class="nm">${esc(k.month)}${k.example ? ' <span class="pill amb">Example</span>' : ''}</td>${KFIELDS.map(f => `<td class="r">${esc(k[f[0]] ?? '')}</td>`).join('')}<td class="r"><button class="lnk" data-kedit="${esc(k.id)}" type="button">Edit</button></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">No months entered yet.</td></tr></tbody>';
+}
+function kpiFormHTML(k){
+  const now = new Date(); const def = k ? k.month : now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  const won = seg => leadsArr().filter(l => l.seg === seg && l.stage === 'won').length;
+  return `<div class="field" style="grid-column:1/-1"><label for="k-month">Month</label><input id="k-month" type="month" value="${esc(def)}" required></div>` +
+    KFIELDS.map(([f,l]) => `<div class="field"><label for="k-${f}">${esc(l)}</label><input id="k-${f}" type="number" step="any" min="0" value="${esc(k ? (k[f] ?? '') : '')}"></div>`).join('') +
+    `<div class="btnrow" style="grid-column:1/-1"><button class="cta" type="submit">Save month</button><button class="cta line" type="button" id="kFromPipe">Fill counts from pipeline</button><span class="muted small">Pipeline shows ${won('programme')} cohort, ${won('founder')} sprint, ${won('fund')} Pulse and ${won('gcc')} GCC deals won.</span></div>`;
+}
+
+/* ---------- scenario planner ---------- */
+const PLAN = [
+  ['cohorts','Cohorts a year',23,10,40,1,''],['perCohort','Ventures per cohort',15,8,25,1,''],['priceV','Price per venture, ₹ L',1.12,0.6,1.8,0.01,''],['attach','Dashboard attach rate',80,0,100,5,'%'],
+  ['sprints','Growth Sprints a year',32,5,60,1,''],['priceS','Sprint fee, ₹ L',8.0,5,12,0.1,''],['retM','Retainer months sold',84,0,200,4,''],
+  ['funds','Pulse funds',7,0,20,1,''],['gcc','GCC sprints',9,0,25,1,''],['hubs','UAE hub cohorts',2,0,6,1,''],
+  ['hpv','Hours per venture',19,12,30,0.5,'h'],['hps','Hours per sprint',165,100,260,5,'h'],['cph','Direct cost per delivery hour, ₹',2737,1800,3800,10,''],['opex','Operating costs, ₹ cr',2.708,1.8,4.0,0.01,''],['hfte','Delivery hours per FTE',996,700,1300,10,'h']
+];
+const BASE = Object.fromEntries(PLAN.map(p => [p[0], p[2]]));
+let P = (() => { try { const s = JSON.parse(localStorage.getItem('ts-plan') || 'null'); return s ? { ...BASE, ...s } : { ...BASE }; } catch(e){ return { ...BASE }; } })();
+function model(x){
+  const ventures = x.cohorts * x.perCohort;
+  const rev = { cohort: ventures * x.priceV + x.cohorts * x.attach/100 * 2.4, sprint: x.sprints * x.priceS + x.retM * 1.6, pulse: x.funds * 9.5, uae: x.gcc * 9.0 + x.hubs * 28.16 };
+  const total = rev.cohort + rev.sprint + rev.pulse + rev.uae; // ₹ L
+  const hours = ventures * x.hpv + x.sprints * x.hps + x.retM * 20 + x.funds * 200 + x.gcc * 170 + x.hubs * 240;
+  const direct = hours * x.cph / 1e5; // ₹ L
+  const opex = x.opex * 100;
+  const op = total - direct - opex;
+  return { rev, total, hours, direct, gm: (total - direct) / total, op, om: op / total, fte: hours / x.hfte, rph: total * 1e5 / hours };
+}
+function renderPlan(){
+  const m = model(P), b = model(BASE);
+  const d = (a, c, f) => { const v = a - c; return (v >= 0 ? '+' : '−') + f(Math.abs(v)); };
+  $('planTiles').innerHTML = [
+    tile('Revenue 2029', fmtL(m.total), d(m.total, b.total, fmtL) + ' vs plan', m.total >= b.total - .01 ? 'ok' : 'warn'),
+    tile('Operating margin', pct(m.om), 'Gross ' + pct(m.gm) + ' · plan ' + pct(b.om), m.om >= 0.18 ? (m.om >= b.om - .001 ? 'ok' : 'warn') : 'bad'),
+    tile('Delivery team needed', m.fte.toFixed(1) + ' FTE', Math.round(m.hours).toLocaleString('en-IN') + ' delivery hours', m.fte > b.fte + 1 ? 'warn' : 'ok'),
+    tile('Revenue per hour', '₹' + Math.round(m.rph).toLocaleString('en-IN'), 'Today ₹3,472 · plan ₹' + Math.round(b.rph).toLocaleString('en-IN'), m.rph >= b.rph - 1 ? 'ok' : 'warn')
+  ].join('');
+  const L = [['Cohort OS', m.rev.cohort, '#051c2c'], ['Growth Sprints', m.rev.sprint, 'var(--blue)'], ['Portfolio Pulse', m.rev.pulse, 'var(--cyan)'], ['UAE', m.rev.uae, '#7fcdef']], mx = Math.max(...L.map(l => l[1]), 1);
+  $('planLines').innerHTML = '<div class="lines">' + L.map(l => `<div class="lrow"><span>${l[0]}</span><div class="bar"><i style="width:${l[1]/mx*100}%;background:${l[2]}"></i></div><span class="v">${(l[1]/100).toFixed(2)} cr</span></div>`).join('') + '</div>';
+  const drivers = [['cohorts','Cohorts',1],['priceV','Price per venture',1],['sprints','Sprints sold',1],['priceS','Sprint fee',1],['hpv','Hours per venture',-1],['hps','Hours per sprint',-1],['cph','Cost per hour',-1],['opex','Operating costs',-1]];
+  const sw = drivers.map(([k,l,dir]) => { const lo = model({ ...P, [k]: P[k] * (1 - .1*dir) }).op - m.op, hi = model({ ...P, [k]: P[k] * (1 + .1*dir) }).op - m.op; return { l, lo, hi, span: Math.abs(hi - lo) }; }).sort((a,b) => b.span - a.span);
+  const mxs = Math.max(...sw.map(s => Math.max(Math.abs(s.lo), Math.abs(s.hi))), 1);
+  $('tornado').innerHTML = '<div class="torn">' + sw.map(s => `<div class="trow"><span>${esc(s.l)}</span><div class="tb"><i style="left:${50 - Math.abs(s.lo)/mxs*50}%;width:${Math.abs(s.lo)/mxs*50}%;background:#e0a23a"></i><i style="left:50%;width:${Math.abs(s.hi)/mxs*50}%;background:var(--blue)"></i><u></u></div><span class="v">−${fmtL(Math.abs(s.lo))} / +${fmtL(Math.abs(s.hi))}</span></div>`).join('') + `</div><p class="muted small" style="margin-top:10px">Operating profit now ${fmtL(m.op)}. The top bars are where Gates 1 and 2 should look hardest.</p>`;
+  PLAN.forEach(([k]) => { const row = document.querySelector(`[data-pin="${k}"]`); if (row){ row.classList.toggle('changed', Math.abs(P[k] - BASE[k]) > 1e-9); row.querySelector('output').textContent = fmtIn(k, P[k]); } });
+}
+function fmtIn(k, v){ const p = PLAN.find(x => x[0] === k); const dec = p[5] < 1 ? (p[5] < .1 ? 2 : 1) : 0; return (k === 'cph' ? '₹' + Math.round(v).toLocaleString('en-IN') : (+v).toFixed(dec)) + (p[6] && p[6] !== 'h' ? p[6] : p[6] === 'h' ? ' h' : ''); }
+function buildPlanInputs(){
+  $('planInputs').innerHTML = PLAN.map(([k,l,b,mn,mx,st]) => `<div class="pin" data-pin="${k}"><label for="p-${k}">${esc(l)}<small>Plan: ${esc(fmtIn(k, b))}</small></label><output for="p-${k}"></output><input type="range" id="p-${k}" min="${mn}" max="${mx}" step="${st}" value="${P[k]}"></div>`).join('');
+  $('planInputs').addEventListener('input', e => { const k = e.target.id.slice(2); if (k in P){ P[k] = +e.target.value; try { localStorage.setItem('ts-plan', JSON.stringify(P)); } catch(_){} renderPlan(); } });
+  $('planReset').addEventListener('click', () => { P = { ...BASE }; PLAN.forEach(([k]) => $('p-' + k).value = P[k]); try { localStorage.removeItem('ts-plan'); } catch(_){} renderPlan(); });
+}
+
+function renderAll(){ renderBrief(); renderPipe(); renderRadar(); renderGates(); renderPlan();
+  const ex = S.mode === 'live' && [...S.leads.values(), ...S.alumni.values(), ...S.kpis.values()].some(x => x.example);
+  const b = $('clearEx'); b.hidden = !ex; if (!ex){ delete b.dataset.armed; b.textContent = 'Remove example data'; } }
+async function clearExamples(b){
+  if (!b.dataset.armed){ b.dataset.armed = '1'; b.textContent = 'Click again to remove every example row'; return; }
+  b.disabled = true; b.textContent = 'Removing…';
+  for (const [col, m] of [['leads', S.leads], ['alumni', S.alumni], ['kpis', S.kpis]]) for (const x of [...m.values()].filter(x => x.example)) await del(col, x.id);
+  b.disabled = false; flash('Example rows removed. Add your own leads, upload the alumni list and enter this month\'s numbers.');
+}
+
+/* ---------- AI ---------- */
+async function getSample(){ if (sampleFn !== undefined) return sampleFn; sampleFn = window.claude ? await window.claude.use('sample') : null; return sampleFn; }
+const AIERR = { not_granted:'AI help is turned off for this page.', sampling_disabled:'AI help isn\'t available for this account.', rate_limited:'Too many requests just now. Try again in a minute.', session_expired:'Sign in again to use AI help.', refused:'Claude declined this request. Edit the lead\'s notes and try again.', invalid_json:'The answer came back in an unexpected format. Try again.' };
+const aiMsg = e => AIERR[e && e.code] || 'AI help failed this time. Try again.';
+function leadBrief(l){ return `Lead: ${l.name}, ${l.org}\nInitiative: ${SEG[l.seg].label} (${fmtL(SEG[l.seg].value)} per ${SEG[l.seg].unit})\nSource: ${SRC_L[l.src] || l.src}\nStage: ${STAGE_L[l.stage]}\nWhat they told us: ${l.note || 'nothing yet'}`; }
+const CONTEXT = `Thinking Spree is an Indian venture growth consultancy. Offers: Cohort OS for grant-funded incubators (12-week top-quartile track ₹1.0–1.12 L per venture + outcome dashboard ₹2.4 L per cohort-year); Growth Sprints for funded founders (10 weeks, fixed fee ₹7.5–8.0 L, 50% upfront, optional retainer ₹1.5–1.7 L/month, two-phase option); Portfolio Pulse for emerging VC funds (₹9–9.5 L per fund-year, pilot at 50%); GCC Market-Entry Sprint (₹8.5 L). Method: AI-assisted 72-hour pre-diagnostic, then a senior lead names the single binding growth constraint, then three T-Sprints and a playbook, with outcomes tracked for 12 months.`;
+
+/* ---------- downloads ---------- */
+async function saveFile(filename, text){
+  if (dlFn === undefined) dlFn = window.claude ? await window.claude.use('downloads') : null;
+  if (dlFn){ try { await dlFn.save({ filename, data:text }); } catch(e){ if (e && e.code !== 'declined') flash('The file could not be saved here. Try again, or open the page in a browser.'); } return; }
+  if (window.claude){ flash('Saving files isn\'t available in this view.'); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text])); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function proposalMd(l){
+  const s = SEG[l.seg], today = new Date().toDateString();
+  const body = {
+    programme:`## The offer\n- **Top-quartile track:** 12 weeks for the ventures most likely to grow, at ₹1.0–1.12 L per venture.\n- **Outcome dashboard:** monthly outcome tracking for 12 months and a report structured for funder reviews, at ₹2.4 L per cohort-year.\n\n## How it runs\n1. Intake and consent, 14 days before the cohort starts\n2. AI-assisted pre-diagnostic within 72 hours\n3. Binding-constraint call with a senior lead\n4. Three T-Sprints, weeks 1–10\n5. Written playbook and KPIs\n6. Monthly outcome pulse for 12 months\n\n## Terms\n40% in advance, the balance across the cohort, aligned to your grant schedule.`,
+    founder:`## The offer\nA 10-week Growth Sprint on your single binding growth constraint, for a fixed fee of ₹7.5–8.0 L.\n\n## Week by week\n- **Week 0:** diagnostic pack in 72 hours\n- **Week 1:** constraint call; agree what success looks like\n- **Weeks 1–10:** three T-Sprints with your team\n- **Week 10:** a playbook your team runs without us\n\n## Terms\n50% to start, 50% on completion. A two-phase option is available. Optional retainer afterwards at ₹1.5–1.7 L a month.`,
+    fund:`## The offer\nPortfolio Pulse: an outsourced platform team for your portfolio, at ₹9–9.5 L per fund-year.\n\n- Two diagnostic waves a year across the portfolio\n- An LP-ready portfolio report\n- Founder referrals into Growth Sprints, with the option to co-pay half of a first sprint\n\n## Terms\nBilled in advance. The first wave runs as a pilot at 50% of the fee.`,
+    gcc:`## The offer\nA GCC Market-Entry Sprint, delivered from India, at ₹8.5 L.\n\n- Demand and customer fit in the UAE\n- Pricing against local alternatives\n- Entry route: remote, free-zone hub or local partner\n- Initial view of licensing, tax and data rules\n- A go / no-go recommendation\n\n## Terms\nBilled in advance in INR, USD or AED.`
+  }[l.seg];
+  return `# Proposal: ${s.label}\n\nPrepared for ${l.name}, ${l.org}\n${today}\n\n## What we heard\n${l.note || '—'}\n\n${body}\n\n## Next step\nReply to confirm, and we'll book the first session within the week.\n\n— Thinking Spree\n`;
+}
+function toCSV(rows){ return rows.map(r => r.map(v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }).join(',')).join('\n'); }
+function parseCSV(text){
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++){ const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === ','){ row.push(cur); cur = ''; } else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; } else cur += c; }
+  if (cur !== '' || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+const TPL = ['venture','programme','cohort_year','months_since_round','round_size_cr','stage','constraint','months_since_graduation','consent'];
+
+/* ---------- events ---------- */
+function wire(){
+  document.querySelector('.ostabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+  document.querySelector('[data-view="console"]').addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.go){ showTab(t.dataset.go); if (t.dataset.lead){ S.sel = t.dataset.lead; renderPipe(); $('leadDetail').scrollIntoView({ block:'center' }); } return; }
+    if (t.dataset.open){ S.sel = t.dataset.open; renderPipe(); $('leadDetail').scrollIntoView({ block:'nearest' }); return; }
+    if (t.hasAttribute('data-close')){ S.sel = null; renderPipe(); return; }
+    if (t.dataset.touch){ const l = { ...S.leads.get(t.dataset.touch), lastTouch:Date.now() }; if (l.stage === 'new') l.stage = 'contacted'; await put('leads', l); return; }
+    if (t.dataset.proposal){ const l = S.leads.get(t.dataset.proposal); saveFile('Proposal - ' + l.org.replace(/[^\w\s-]/g,'').slice(0,40) + '.md', proposalMd(l)); return; }
+    if (t.dataset.del){ if (t.dataset.armed){ await del('leads', t.dataset.del); S.sel = null; renderPipe(); } else { t.dataset.armed = '1'; t.textContent = 'Click again to remove'; } return; }
+    if (t.dataset.diag) return runDiag(t);
+    if (t.dataset.reply) return runReply(t);
+    if (t.dataset.alum){ const a = S.alumni.get(t.dataset.alum); const s = alumniScore(a); await put('leads', { id:'al-' + a.id, name:'Founder', org:a.venture, seg:'founder', src:'alumni', stage:'new', createdAt:Date.now(), lastTouch:Date.now(), note:'Alumni radar: ' + s.why.join(', ') + (a.constraint ? '; constraint flagged: ' + a.constraint : ''), alumniId:a.id, example:!!a.example }); return; }
+    if (t.dataset.enqAdd) return addEnquiry(t.dataset.enqAdd);
+    if (t.dataset.enqDone) return markEnquiry(t.dataset.enqDone);
+    if (t.dataset.kedit){ $('kpiForm').innerHTML = kpiFormHTML(S.kpis.get(t.dataset.kedit)); $('kpiForm').scrollIntoView({ block:'nearest' }); return; }
+  });
+  $('pipeTable').addEventListener('change', async e => { const s = e.target.closest('[data-stage]'); if (!s) return; const l = { ...S.leads.get(s.dataset.stage), stage:s.value, lastTouch:Date.now() }; await put('leads', l); });
+  $('pipeFilter').addEventListener('change', renderPipe);
+  $('addLeadBtn').addEventListener('click', () => { $('addLead').hidden = false; $('al-name').focus(); });
+  $('addLeadCancel').addEventListener('click', () => { $('addLead').hidden = true; });
+  $('addLead').addEventListener('submit', async e => { e.preventDefault(); const name = $('al-name').value.trim(), org = $('al-org').value.trim(); if (!name || !org){ flash('Add a contact name and organisation.'); return; }
+    await put('leads', { id:'l' + Date.now().toString(36), name, org, seg:$('al-seg').value, src:$('al-src').value, stage:'new', createdAt:Date.now(), lastTouch:Date.now(), note:$('al-note').value.trim() }); e.target.reset(); e.target.hidden = true; });
+  $('kpiForm').innerHTML = kpiFormHTML(latestKPI());
+  $('kpiForm').addEventListener('submit', async e => { e.preventDefault(); const month = $('k-month').value; if (!/^\d{4}-\d{2}$/.test(month)){ flash('Pick a month.'); return; }
+    const k = { id:month, month }; KFIELDS.forEach(([f]) => { const v = $('k-' + f).value; k[f] = v === '' ? 0 : +v; }); await put('kpis', k); flash('Saved ' + month + '.'); });
+  $('kpiForm').addEventListener('click', e => { if (e.target.id !== 'kFromPipe') return; const won = seg => leadsArr().filter(l => l.seg === seg && l.stage === 'won').length; $('k-cohortLOIs').value = won('programme'); $('k-sprintsSigned').value = won('founder'); $('k-pulseConversions').value = won('fund'); $('k-gccSprints').value = won('gcc'); });
+  $('tplBtn').addEventListener('click', () => saveFile('alumni-template.csv', toCSV([TPL, ['Example venture','Accelerator 2024','2024','3','2.5','revenue','go-to-market','5','yes']])));
+  $('callListBtn').addEventListener('click', () => { const rows = [...S.alumni.values()].map(a => [a, alumniScore(a)]).sort((a,b) => b[1].s - a[1].s); if (!rows.length){ flash('Upload an alumni list first.'); return; }
+    saveFile('growth-sprint-call-list.csv', toCSV([['rank','venture','programme','readiness','chance','expected_value_lakh','reasons','consent'], ...rows.map(([a,s],i) => [i+1, a.venture, a.programme, s.s, pct(s.p), s.ev.toFixed(2), s.why.join('; '), a.consent === false || a.consent === 'no' ? 'missing' : 'yes'])])); });
+  $('csvIn').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const rows = parseCSV(await f.text()); e.target.value = '';
+    if (rows.length < 2){ flash('That file has no rows. Use the template\'s columns.'); return; }
+    const head = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g,'_')); const ix = n => head.indexOf(n);
+    if (ix('venture') < 0){ flash('The file needs a "venture" column. Download the template to see the columns.'); return; }
+    const num = v => v === undefined || String(v).trim() === '' ? null : +v;
+    let n = 0; flash('Importing ' + (rows.length - 1) + ' ventures…');
+    for (const r of rows.slice(1)){ const g = k => ix(k) >= 0 ? (r[ix(k)] || '').trim() : '';
+      const venture = g('venture'); if (!venture) continue;
+      const id = 'a-' + (venture + '-' + g('cohort_year')).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,80);
+      await put('alumni', { id, venture, programme:g('programme'), cohort:num(g('cohort_year')), monthsSinceRound:num(g('months_since_round')), roundCr:num(g('round_size_cr')) || 0, stage:g('stage').toLowerCase(), constraint:g('constraint'), monthsSinceGrad:num(g('months_since_graduation')), consent:!/^(no|false|0|n)$/i.test(g('consent') || 'yes') }); n++; }
+    flash('Imported ' + n + ' ventures and ranked them.'); });
+  $('memoBtn').addEventListener('click', runMemo);
+  $('clearEx').addEventListener('click', e => clearExamples(e.currentTarget));
+  $('bkExport').addEventListener('click', () => saveFile('growth-os-backup-' + new Date().toISOString().slice(0,10) + '.json', JSON.stringify({ app:'growth-os', version:1, leads:[...S.leads.values()], alumni:[...S.alumni.values()], kpis:[...S.kpis.values()], enq:S.enq.map(({key,owner,idx,...x}) => x) }, null, 1)));
+  $('bkIn').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { const o = JSON.parse(await f.text()); if (o.app !== 'growth-os') throw 0;
+      if (S.mode === 'live'){ flash('Restoring…'); for (const [col, arr] of [['leads', o.leads], ['alumni', o.alumni], ['kpis', o.kpis]]) for (const x of (arr||[])) await put(col, x); }
+      else { S.leads = new Map((o.leads||[]).map(x => [x.id, x])); S.alumni = new Map((o.alumni||[]).map(x => [x.id, x])); S.kpis = new Map((o.kpis||[]).map(x => [x.id, x])); renderAll(); }
+      flash('Backup restored: ' + (o.leads||[]).length + ' leads, ' + (o.alumni||[]).length + ' alumni, ' + (o.kpis||[]).length + ' months.'); }
+    catch(_){ flash('That file isn\'t a Growth OS backup.'); } });
+  $('memoDl').addEventListener('click', () => saveFile('growth-os-brief.md', briefMarkdown()));
+}
+function showTab(t){ S.tab = t; document.querySelectorAll('.ostabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); document.querySelectorAll('.ospanel').forEach(p => p.hidden = p.dataset.panel !== t); }
+
+async function runDiag(btn){
+  const l = S.leads.get(btn.dataset.diag), box = $('aiBox'); const sample = await getSample();
+  if (!sample){ box.hidden = false; box.textContent = 'AI help works when the page is opened on claude.ai.'; return; }
+  btn.disabled = true; box.hidden = false; box.textContent = 'Thinking…';
+  try {
+    const r = await sample.json(`${CONTEXT}\n\nYou are preparing the 72-hour pre-diagnostic for a new lead. From the lead details below, reply with only a JSON object: {"constraint": string (the most likely binding growth constraint, one short sentence), "why": string (two sentences of reasoning from the details given; say what is assumed), "questions": [three short questions to ask on the first call], "offer": string (which offer and option fits, with price), "watch": string (one risk to this deal)}.\n\n${leadBrief(l)}`);
+    const txt = `Likely constraint: ${r.constraint}\n\nWhy: ${r.why}\n\nAsk on the first call:\n${(r.questions || []).map((q,i) => (i+1) + '. ' + q).join('\n')}\n\nFit: ${r.offer}\n\nWatch: ${r.watch}\n\nDraft by AI from the lead's notes. A senior lead makes the call.`;
+    box.textContent = txt; await put('leads', { ...S.leads.get(l.id), diag:txt });
+  } catch(e){ box.textContent = aiMsg(e); }
+  btn.disabled = false;
+}
+async function runReply(btn){
+  const l = S.leads.get(btn.dataset.reply), box = $('aiBox'); const sample = await getSample();
+  if (!sample){ box.hidden = false; box.textContent = 'AI help works when the page is opened on claude.ai.'; return; }
+  btn.disabled = true; box.hidden = false; box.textContent = 'Thinking…';
+  try { await sample(`${CONTEXT}\n\nWrite a short, warm first reply email (under 140 words, plain text, no subject line, no placeholders in brackets) from a Thinking Spree engagement lead to this lead. Acknowledge what they told us, name the offer that fits and its price plainly, and propose a 30-minute call this week. Sign off as "Thinking Spree".\n\n${leadBrief(l)}`, { cache:false, onText:({ text }) => { box.textContent = text; } }); }
+  catch(e){ box.textContent = (e && e.text) ? e.text + '\n\n' + aiMsg(e) : aiMsg(e); }
+  btn.disabled = false;
+}
+async function runMemo(){
+  const box = $('memoOut'), btn = $('memoBtn'); const sample = await getSample(); box.hidden = false;
+  if (!sample){ box.textContent = briefMarkdown(); return; }
+  btn.disabled = true; box.textContent = 'Thinking…';
+  try { await sample(`${CONTEXT}\n\nWrite a weekly memo (under 220 words, plain text with short headed sections: "Where we stand", "This week", "Decisions needed") for the founders' Monday Growth Council, using only the data below. Be direct and specific; name people and numbers from the data. Rows marked example are sample data: say so if the memo relies on them.\n\n${briefMarkdown()}`, { cache:false, onText:({ text }) => { box.textContent = text; } }); }
+  catch(e){ box.textContent = (e && e.text) ? e.text : aiMsg(e); }
+  btn.disabled = false;
+}
+
+/* ---------- website enquiries ---------- */
+async function addEnquiry(key){
+  const e = S.enq.find(x => x.key === key); if (!e) return;
+  const seg = ({ Programme:'programme', Founder:'founder', Fund:'fund', 'Gulf expansion':'gcc' })[e.topic] || 'founder';
+  await put('leads', { id:'w-' + key.replace(/[^\w-]/g,'').slice(0,60), name:e.name || 'Website visitor', org:e.org || '—', email:e.email || '', seg, src:'website', stage:'new', createdAt:e.at || Date.now(), lastTouch:e.at || Date.now(), note:e.msg || '', example:!!e.example });
+  await markEnquiry(key);
+}
+async function markEnquiry(key){
+  const e = S.enq.find(x => x.key === key); if (!e) return;
+  if (S.mode === 'live' && e.owner){ try { const ref = S.db.collection('enquiries').doc(e.owner); const snap = await ref.get(); if (snap.exists){ const items = (snap.data().items || []).map((it,i) => i === e.idx ? { ...it, done:true } : it); await ref.update({ items }); } } catch(_){ flash('Could not update that enquiry.'); } }
+  else { e.done = true; renderAll(); }
+}
+window.tsEnquiry = async function(d){
+  const item = { name:d.name, email:d.email, org:d.org, topic:d.topic, msg:d.msg, at:Date.now() };
+  if (S.db && S.uid){
+    try { const ref = S.db.collection('enquiries').doc(S.uid); const snap = await ref.get(); const items = snap.exists ? (snap.data().items || []).slice(-19) : []; items.push(item); await ref.set({ items }); return 'Thanks. Your message has reached the team, and a senior member will reply within two working days.'; }
+    catch(e){ /* fall through */ }
+  }
+  if (S.mode === 'demo'){ S.enq.unshift({ ...item, key:'m' + Date.now(), owner:null }); renderAll(); return 'Thanks. Your message now shows in Growth OS under Pipeline.'; }
+  return 'Your message is ready, but this view can\'t send it. Please try again later.';
+};
+
+/* ---------- live data ---------- */
+async function goLive(){
+  if (!window.claude) return;
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  S.user = user; S.uid = user ? await user.id() : null;
+  if (db) S.db = db;
+  const admin = user ? await user.canEdit() : false;
+  if (!db || !admin){
+    $('osMode').className = 'mode demo'; $('osMode').textContent = 'Demo data';
+    if (db) flash('You\'re seeing example data. The founders and anyone they add as an Editor see the team\'s live pipeline here.');
+    return;
+  }
+  S.mode = 'live'; S.leads = new Map(); S.alumni = new Map(); S.kpis = new Map(); S.enq = [];
+  $('osMode').className = 'mode'; $('osMode').textContent = 'Connecting…';
+  let got = 0; const t = setTimeout(() => { if (got < 4) flash('The team\'s data can\'t be reached yet. What you see may be incomplete.'); }, 10000);
+  const done = () => { if (++got === 4){ clearTimeout(t); $('osMode').className = 'mode live'; $('osMode').textContent = 'Live team data'; } };
+  const sub = (col, fn) => { let first = true; db.collection(col).onSnapshot(snap => { fn(snap); if (first && !snap.metadata.fromCache){ first = false; done(); } renderAll(); }, err => { clearTimeout(t); flash('Live updates stopped. Reload the page to reconnect.'); }); };
+  sub('leads', s => { S.leads = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); });
+  sub('alumni', s => { S.alumni = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); });
+  sub('kpis', s => { S.kpis = new Map(s.docs.map(d => [d.id, { ...d.data(), id:d.id }])); if (!$('k-month') || !$('k-month').value) $('kpiForm').innerHTML = kpiFormHTML(latestKPI()); });
+  sub('enquiries', s => { S.enq = []; s.docs.forEach(d => (d.data().items || []).forEach((it, i) => S.enq.push({ ...it, key:d.id + ':' + i, owner:d.id, idx:i }))); S.enq.sort((a,b) => b.at - a.at); });
+  renderAll();
+}
+
+/* ---------- boot ---------- */
+loadExamples();
+$('osMode').className = 'mode demo'; $('osMode').textContent = 'Demo data';
+buildPlanInputs(); wire(); renderAll();
+goLive();
+})();
+
+</script>
+
+
+</body></html>
